@@ -55,7 +55,10 @@ final class FlashMessageService
     }
 
     /**
-     * Get the first Flash message
+     * Get the first Flash message of a key, and remove all the messages of this key
+     *
+     * The others are left over from a form sent twice before the page was shown
+     * (double click): kept, they would appear on the next page that reads the key.
      *
      * @param  string $key
      * @param  ?string $default
@@ -69,11 +72,9 @@ final class FlashMessageService
             return $default;
         }
 
-        $value = array_shift($messages[$key]);
+        $value = $messages[$key][0];
 
-        if (empty($messages[$key])) {
-            unset($messages[$key]);
-        }
+        unset($messages[$key]);
         $this->session->set(self::KEY, $messages);
 
         return $value;
