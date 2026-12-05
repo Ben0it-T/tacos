@@ -56,6 +56,11 @@ final class SessionManager
             return;
         }
 
+        // New session: session_start() has just sent the cookie
+        if (($_COOKIE[$name] ?? null) !== $id) {
+            return;
+        }
+
         $cookieParams = session_get_cookie_params();
         setcookie(
             $name,
