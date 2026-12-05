@@ -49,10 +49,17 @@ final class SessionManager
      * @return void
      */
     private function refreshSessionCookie(): void {
+        // No session (session_start() failed): no cookie to refresh
+        $name = session_name();
+        $id   = session_id();
+        if ($name === false || $id === false || $id === '') {
+            return;
+        }
+
         $cookieParams = session_get_cookie_params();
         setcookie(
-            session_name(),
-            session_id(),
+            $name,
+            $id,
             [
                 'expires'  => time() + ($this->options['cookie_lifetime'] ?? 0),
                 'path'     => $cookieParams['path'],
