@@ -39,7 +39,8 @@ final class CSPMiddleware implements MiddlewareInterface
         return $response
             ->withHeader('X-Powered-By', '')
             ->withHeader('X-Frame-Options', 'DENY')
-            ->withHeader('X-XSS-Protection', '1; mode=block;')
+            // 0: the old XSS auditor of browsers is off (it could be abused); the CSP protects
+            ->withHeader('X-XSS-Protection', '0')
             ->withHeader('X-Content-Type-Options', 'nosniff')
             ->withHeader('X-Robots-Tag', 'noindex, nofollow')
             ->withHeader('Content-Security-Policy', $policy)
