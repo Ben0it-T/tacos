@@ -26,7 +26,11 @@ final class SessionManager
             return;
         }
 
-        session_set_save_handler($this->handler, true);
+        // PHP's own handler (files) stays native: wrapped in session_set_save_handler(),
+        // it has no validateId() and use_strict_mode would accept any session id
+        if ($this->handler::class !== \SessionHandler::class) {
+            session_set_save_handler($this->handler, true);
+        }
         session_start($this->options);
 
         $this->refreshSessionCookie();
