@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Helper\ControllerHelper;
+use App\Helper\ValidationHelper;
 use App\Service\TimesheetService;
 
 use Psr\Http\Message\ResponseInterface;
@@ -16,6 +17,7 @@ final class ReportsController
     private Twig $twig;
     private TimesheetService $timesheetService;
     private ControllerHelper $helper;
+    private ValidationHelper $validationHelper;
     /** @var array<string, string> */
     private array $translations;
 
@@ -23,13 +25,15 @@ final class ReportsController
      * @param Twig $twig
      * @param TimesheetService $timesheetService
      * @param ControllerHelper $helper
+     * @param ValidationHelper $validationHelper
      * @param array<string, string> $translations
      */
-    public function __construct(Twig $twig, TimesheetService $timesheetService, ControllerHelper $helper, array $translations)
+    public function __construct(Twig $twig, TimesheetService $timesheetService, ControllerHelper $helper, ValidationHelper $validationHelper, array $translations)
     {
         $this->twig = $twig;
         $this->timesheetService = $timesheetService;
         $this->helper = $helper;
+        $this->validationHelper = $validationHelper;
         $this->translations = $translations;
     }
 
@@ -69,12 +73,15 @@ final class ReportsController
         ];
 
         $data = (array) $request->getQueryParams();
+        $date   = $this->validationHelper->getString($data, 'date');
+        $report = $this->validationHelper->getString($data, 'report');
+        $format = $this->validationHelper->getString($data, 'format');
 
         // Filter : date
-        if (isset($data['date']) && !empty($data['date'])) {
+        if (!empty($date)) {
             $today = date("Y-m-d");
 
-            $parts = explode(" - ", $data['date'], 2);
+            $parts = explode(" - ", $date, 2);
 
             if (count($parts) === 2) {
                 [$date1, $date2] = $parts;
@@ -104,18 +111,18 @@ final class ReportsController
             $dateEnd = $session['dateEnd'];
         }
         // Filter : report
-        if (isset($data['report']) && !empty($data['report'])) {
-            if (array_key_exists($data['report'], $reports)) {
-                $selectedReport = $data['report'];
+        if (!empty($report)) {
+            if (array_key_exists($report, $reports)) {
+                $selectedReport = $report;
             }
         }
         else if (isset($session['report'])) {
             $selectedReport = $session['report'];
         }
         // Filter : format
-        if (isset($data['format']) && !empty($data['format'])) {
-            if (array_key_exists($data['format'], $formats)) {
-                $selectedFormat = $data['format'];
+        if (!empty($format)) {
+            if (array_key_exists($format, $formats)) {
+                $selectedFormat = $format;
             }
         }
         else if (isset($session['format'])) {

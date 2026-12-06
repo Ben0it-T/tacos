@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Helper\ControllerHelper;
+use App\Helper\ValidationHelper;
 use App\Service\AuthService;
 use App\Service\FlashMessageService;
 use App\Security\AuthResult;
@@ -19,6 +20,7 @@ final class LoginController
     private FlashMessageService $flash;
     private AuthService $authService;
     private ControllerHelper $helper;
+    private ValidationHelper $validationHelper;
     /** @var array<string, string> */
     private array $translations;
 
@@ -27,14 +29,16 @@ final class LoginController
      * @param FlashMessageService $flash
      * @param AuthService $authService
      * @param ControllerHelper $helper
+     * @param ValidationHelper $validationHelper
      * @param array<string, string> $translations
      */
-    public function __construct(Twig $twig, FlashMessageService $flash, AuthService $authService, ControllerHelper $helper, array $translations)
+    public function __construct(Twig $twig, FlashMessageService $flash, AuthService $authService, ControllerHelper $helper, ValidationHelper $validationHelper, array $translations)
     {
         $this->twig = $twig;
         $this->flash = $flash;
         $this->authService = $authService;
         $this->helper = $helper;
+        $this->validationHelper = $validationHelper;
         $this->translations = $translations;
     }
 
@@ -72,8 +76,8 @@ final class LoginController
     public function loginAction(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
     {
         $data = (array) $request->getParsedBody();
-        $identifier = $data['_login'] ?? '';
-        $password   = $data['_password'] ?? '';
+        $identifier = $this->validationHelper->getString($data, '_login');
+        $password   = $this->validationHelper->getString($data, '_password');
         $result = $this->authService->authenticate($identifier, $password);
 
         switch ($result) {

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 use App\Helper\RoundingHelper;
 use App\Helper\ControllerHelper;
+use App\Helper\ValidationHelper;
 
 use App\Controller\ActivitiesController;
 use App\Controller\CustomersController;
@@ -83,6 +84,7 @@ return [
             $c->get(FlashMessageService::class),
             $c->get(AuthService::class),
             $c->get(ControllerHelper::class),
+            $c->get(ValidationHelper::class),
             $c->get('translations')
         );
     },
@@ -95,6 +97,7 @@ return [
             $c->get(FlashMessageService::class),
             $c->get(PasswordRequestService::class),
             $c->get(ControllerHelper::class),
+            $c->get(ValidationHelper::class),
             $c->get(LoggerInterface::class),
             [
                 'pwdMinLength'            => max(1, (int)($settings['pwdMinLength'] ?? 16)),
@@ -147,6 +150,7 @@ return [
             $c->get(Twig::class),
             $c->get(TimesheetService::class),
             $c->get(ControllerHelper::class),
+            $c->get(ValidationHelper::class),
             $c->get('translations')
         );
     },

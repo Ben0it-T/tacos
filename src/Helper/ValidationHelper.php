@@ -6,6 +6,19 @@ namespace App\Helper;
 final class ValidationHelper
 {
     /**
+     * Get a text field from form data or query params
+     *
+     * @param array<string, mixed> $data
+     * @param string $key
+     * @param string $default Returned if the field is missing or not a string (e.g. a forged array)
+     * @return string
+     */
+    public function getString(array $data, string $key, string $default = ''): string {
+        $value = $data[$key] ?? null;
+        return is_string($value) ? $value : $default;
+    }
+
+    /**
      * Sanitize color
      *
      * @param string $string

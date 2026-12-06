@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Helper\ControllerHelper;
+use App\Helper\ValidationHelper;
 use App\Service\FlashMessageService;
 use App\Service\PasswordRequestService;
 use App\Security\ResetPasswordResult;
@@ -21,6 +22,7 @@ final class PasswordResetController
     private FlashMessageService $flash;
     private PasswordRequestService $passwordRequestService;
     private ControllerHelper $helper;
+    private ValidationHelper $validationHelper;
     private LoggerInterface $logger;
     /** @var array<string, int> */
     private array $options;
@@ -32,16 +34,18 @@ final class PasswordResetController
      * @param FlashMessageService $flash
      * @param PasswordRequestService $passwordRequestService
      * @param ControllerHelper $helper
+     * @param ValidationHelper $validationHelper
      * @param LoggerInterface $logger
      * @param array<string, int> $options
      * @param array<string, string> $translations
      */
-    public function __construct(Twig $twig, FlashMessageService $flash, PasswordRequestService $passwordRequestService, ControllerHelper $helper, LoggerInterface $logger, array $options, array $translations)
+    public function __construct(Twig $twig, FlashMessageService $flash, PasswordRequestService $passwordRequestService, ControllerHelper $helper, ValidationHelper $validationHelper, LoggerInterface $logger, array $options, array $translations)
     {
         $this->twig = $twig;
         $this->flash = $flash;
         $this->passwordRequestService = $passwordRequestService;
         $this->helper = $helper;
+        $this->validationHelper = $validationHelper;
         $this->logger = $logger;
         $this->options = $options;
         $this->translations = $translations;
@@ -76,7 +80,7 @@ final class PasswordResetController
         $retryLifetime = intval($this->options['pwdRequestRetryLifetime']);
         $retryLifetimeStr = sprintf("%d", $retryLifetime/60);
 
-        $username = $data['_username'] ?? '';
+        $username = $this->validationHelper->getString($data, '_username');
         if ($username !== '') {
             try {
                 $resetLinkBase = $this->helper->fullUrlFor($request, 'change_password', array('key' => ''));
@@ -135,8 +139,8 @@ final class PasswordResetController
     public function changeAction(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
     {
         $data = (array) $request->getParsedBody();
-        $password1 = $data['_password1'] ?? '';
-        $password2 = $data['_password2'] ?? '';
+        $password1 = $this->validationHelper->getString($data, '_password1');
+        $password2 = $this->validationHelper->getString($data, '_password2');
         $token = $args['key'] ?? '';
 
         $result = $this->passwordRequestService->updatePasswordFromToken($token, $password1, $password2);

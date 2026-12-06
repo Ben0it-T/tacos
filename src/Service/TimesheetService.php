@@ -60,12 +60,13 @@ final class TimesheetService
     public function getQueryParams(array $queryParams, array $savedParams): array {
 
         // Date
-        if (isset($queryParams['date']) && !empty($queryParams['date'])) {
-            if (str_contains($queryParams['date'], " - ")) {
-                list($date1, $date2) = explode(" - ", $queryParams['date']);
+        $date = $this->validationHelper->getString($queryParams, 'date');
+        if (!empty($date)) {
+            if (str_contains($date, " - ")) {
+                list($date1, $date2) = explode(" - ", $date);
             }
             else {
-                $date1 = $date2 = $queryParams['date'];
+                $date1 = $date2 = $date;
             }
 
             $start = date_create($date1);
