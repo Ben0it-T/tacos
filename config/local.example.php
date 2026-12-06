@@ -12,7 +12,9 @@ return function (array $settings): array {
     // App settings
     $settings['app']['baseUrl']  = 'https://yourdomain.com'; // absolute origin (no path, no trailing slash)
     $settings['app']['basepath'] = '/yourbasepath';
-    $settings['app']['domain']   = '.yourdomain.com';  // leading dot for compatibility or use subdomain
+    // Domain attribute of the session cookie: empty = cookie bound to the current host only (recommended);
+    // must be empty with a '__Host-' session name, the browser rejects such a cookie if it has a domain
+    $settings['app']['domain']   = '';
 
     // Error handler
     $settings['error']['displayErrorDetails'] = true; // Should be set to false in production
@@ -50,6 +52,9 @@ return function (array $settings): array {
     // 'db'     - db storage
     $settings['session']['handler'] = 'local';
     $settings['session']['path'] = dirname(__DIR__) . '/var/sessions';
+    // '__Host-' prefix: the browser accepts the cookie only if it is secure, with path=/ and no domain
+    // (app domain empty, cookie_secure true); in local dev over HTTP, use a name without this prefix
+    $settings['session']['name'] = '__Host-tacos_sid';
     $settings['session']['lifetime'] = 60 * 60 * 12;
     $settings['session']['cookie_secure'] = true;    // Set to false if using HTTP in local dev
     $settings['session']['cookie_samesite'] = 'Strict';
