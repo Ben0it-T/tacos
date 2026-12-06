@@ -6,18 +6,19 @@ __*.*
 *.sublime-workspace
 
 # Config
-config/env.php
-config/local.*.php
-!config/local.example.php
+/config/env.php
+/config/local.*.php
+!/config/local.example.php
 
 # Composer
-composer.phar
-vendor/
+/composer.phar
+/vendor/
 
 # Tools
-phpstan.log
-phpstan.neon
+/phpstan.log
+/phpstan.neon
 
-# App
-var/*/*
-!var/*/.gitkeep
+# Generated files
+/build/
+/var/*/*
+!/var/*/.gitkeep
