@@ -621,8 +621,22 @@ final class TimesheetsController
         $teams = $this->teamService->findAllTeamsByTeamleaderId($currentUser->getId());
         $teamsIds = array_map(static fn($t) => $t->getId(), $teams);
 
+        // Re-check the filters stored in session against the current scope of the teamlead (same as indexTeams)
         $users = $this->userService->findAllUsersInTeams($teamsIds, 1);
         $usersIds = array_map(static fn($u) => $u->getId(), $users);
+        $criteria['users'] = $this->cleanQueryParamIds($criteria['users'], $usersIds);
+
+        $projects = $this->projectService->findAllByTeamleaderId($currentUser->getId(), 1);
+        $projectsIds = array_map(static fn($p) => $p->getId(), $projects);
+        $criteria['projects'] = $this->cleanQueryParamIds($criteria['projects'], $projectsIds);
+
+        $activities = $this->activityService->findAllByTeamleaderId($currentUser->getId(), 1);
+        $activitiesIds = array_map(static fn($a) => $a->getId(), $activities);
+        $criteria['activities'] = $this->cleanQueryParamIds($criteria['activities'], $activitiesIds);
+
+        $tags = $this->tagService->findAllVisible();
+        $tagsIds = array_map(static fn($t) => $t->getId(), $tags);
+        $criteria['tags'] = $this->cleanQueryParamIds($criteria['tags'], $tagsIds);
 
         $criteria['users'] = empty($criteria['users']) ? $usersIds : $criteria['users'];
 
