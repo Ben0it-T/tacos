@@ -10,6 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
+use Slim\Exception\HttpNotFoundException;
 use Slim\Psr7\Response;
 use Slim\Routing\RouteContext;
 use Slim\Views\Twig;
@@ -32,6 +33,12 @@ final class PermissionMiddleware implements MiddlewareInterface
         $routeContext = RouteContext::fromRequest($request);
         $routeParser = $routeContext->getRouteParser();
         $route = $routeContext->getRoute();
+
+        // No matched route: deny (the routing middleware normally throws the 404 before)
+        if ($route === null) {
+            throw new HttpNotFoundException($request);
+        }
+
         $routeName = $route->getName();
         $methods = $route->getMethods();
         $arguments = $route->getArguments();

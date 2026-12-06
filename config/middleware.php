@@ -16,6 +16,9 @@ use Slim\Views\Twig;
 return function (App $app): void {
 
     $container = $app->getContainer();
+    if ($container === null) {
+        throw new RuntimeException('The application has no container');
+    }
 
     // Register Middlewares
     $app->add(TwigCsrfMiddleware::class);
