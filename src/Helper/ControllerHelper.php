@@ -166,10 +166,9 @@ final class ControllerHelper
 
         $colors = [];
         foreach (explode(',', $colorChoices) as $key => $value) {
-            if ($value === '') continue;
-
-            $parts = explode('|', $value, 2);
-            if (count($parts) !== 2) {
+            // Name and value trimmed: the setting may be written on several lines
+            $parts = array_map('trim', explode('|', $value, 2));
+            if (count($parts) !== 2 || $parts[0] === '' || $parts[1] === '') {
                 continue;
             }
             [$name, $hex] = $parts;
