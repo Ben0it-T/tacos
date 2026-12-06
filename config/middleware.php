@@ -27,9 +27,8 @@ return function (App $app): void {
     $app->addBodyParsingMiddleware();
     $app->add(Guard::class);
     $app->add(SessionMiddleware::class);
-    $app->add(CSPMiddleware::class);
 
-    // Error Handling Middleware
+    // Error Handling Middleware: inside CSPMiddleware, so error responses get the security headers
     $settings = $container->get('settings')['error'];
     $errorMiddleware = $app->addErrorMiddleware(
         (bool)$settings['displayErrorDetails'],
@@ -55,4 +54,7 @@ return function (App $app): void {
             return (new Response())->withStatus(302)->withHeader('Location', $url);
         }
     );
+
+    // Security headers, last: they also wrap the error pages (404, 500...)
+    $app->add(CSPMiddleware::class);
 };
