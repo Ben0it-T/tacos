@@ -1,4 +1,6 @@
 {
+    "description": "Simple time tracking application",
+    "license": "MIT",
     "require": {
         "php": "^8.3",
         "ext-json": "*",
