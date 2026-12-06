@@ -19,7 +19,7 @@ final class LoginController
     private FlashMessageService $flash;
     private AuthService $authService;
     private ControllerHelper $helper;
-    /** @var array<string, string|int> */
+    /** @var array<string, string> */
     private array $translations;
 
     /**
@@ -27,7 +27,7 @@ final class LoginController
      * @param FlashMessageService $flash
      * @param AuthService $authService
      * @param ControllerHelper $helper
-     * @param array<string, string|int> $translations
+     * @param array<string, string> $translations
      */
     public function __construct(Twig $twig, FlashMessageService $flash, AuthService $authService, ControllerHelper $helper, array $translations)
     {

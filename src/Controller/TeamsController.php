@@ -26,7 +26,7 @@ final class TeamsController
     private ControllerHelper $helper;
     /** @var array<string, string> */
     private array $options;
-    /** @var array<string, string|int> */
+    /** @var array<string, string> */
     private array $translations;
 
     /**
@@ -38,7 +38,7 @@ final class TeamsController
      * @param UserService $userService
      * @param ControllerHelper $helper
      * @param array<string, string> $options
-     * @param array<string, string|int> $translations
+     * @param array<string, string> $translations
      */
     public function __construct(Twig $twig, FlashMessageService $flash, CustomerService $customerService, ProjectService $projectService, TeamService $teamService, UserService $userService, ControllerHelper $helper, array $options, array $translations)
     {

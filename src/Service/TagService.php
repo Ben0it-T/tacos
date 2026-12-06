@@ -14,14 +14,14 @@ final class TagService
     private TagRepository $tagRepository;
     private ValidationHelper $validationHelper;
     private LoggerInterface $logger;
-    /** @var array<string, string|int> */
+    /** @var array<string, string> */
     private array $translations;
 
     /**
      * @param TagRepository $tagRepository
      * @param ValidationHelper $validationHelper
      * @param LoggerInterface $logger
-     * @param array<string, string|int> $translations
+     * @param array<string, string> $translations
      */
     public function __construct(TagRepository $tagRepository, ValidationHelper $validationHelper, LoggerInterface $logger, array $translations) {
         $this->tagRepository = $tagRepository;

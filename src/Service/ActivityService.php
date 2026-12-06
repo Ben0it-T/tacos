@@ -16,14 +16,14 @@ final class ActivityService
     private ActivityRepository $activityRepository;
     private ValidationHelper $validationHelper;
     private LoggerInterface $logger;
-    /** @var array<string, string|int> */
+    /** @var array<string, string> */
     private array $translations;
 
     /**
      * @param ActivityRepository $activityRepository
      * @param ValidationHelper $validationHelper
      * @param LoggerInterface $logger
-     * @param array<string, string|int> $translations
+     * @param array<string, string> $translations
      */
     public function __construct(ActivityRepository $activityRepository, ValidationHelper $validationHelper, LoggerInterface $logger, array $translations) {
         $this->activityRepository = $activityRepository;

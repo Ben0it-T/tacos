@@ -13,14 +13,14 @@ final class TeamService
     private TeamRepository $teamRepository;
     private ValidationHelper $validationHelper;
     private LoggerInterface $logger;
-    /** @var array<string, string|int> */
+    /** @var array<string, string> */
     private array $translations;
 
     /**
      * @param TeamRepository $teamRepository
      * @param ValidationHelper $validationHelper
      * @param LoggerInterface $logger
-     * @param array<string, string|int> $translations
+     * @param array<string, string> $translations
      */
     public function __construct(TeamRepository $teamRepository, ValidationHelper $validationHelper, LoggerInterface $logger, array $translations) {
         $this->teamRepository = $teamRepository;

@@ -14,14 +14,14 @@ final class CustomerService
     private CustomerRepository $customerRepository;
     private ValidationHelper $validationHelper;
     private LoggerInterface $logger;
-    /** @var array<string, string|int> */
+    /** @var array<string, string> */
     private array $translations;
 
     /**
      * @param CustomerRepository $customerRepository
      * @param ValidationHelper $validationHelper
      * @param LoggerInterface $logger
-     * @param array<string, string|int> $translations
+     * @param array<string, string> $translations
      */
     public function __construct(CustomerRepository $customerRepository, ValidationHelper $validationHelper, LoggerInterface $logger, array $translations) {
         $this->customerRepository = $customerRepository;

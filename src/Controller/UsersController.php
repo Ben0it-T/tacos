@@ -31,7 +31,7 @@ final class UsersController
     private ControllerHelper $helper;
     /** @var array<string, int> */
     private array $options;
-    /** @var array<string, string|int> */
+    /** @var array<string, string> */
     private array $translations;
 
     /**
@@ -44,7 +44,7 @@ final class UsersController
      * @param UserService $userService
      * @param ControllerHelper $helper
      * @param array<string, int> $options
-     * @param array<string, string|int> $translations
+     * @param array<string, string> $translations
      */
     public function __construct(Twig $twig, FlashMessageService $flash, AuthService $authService, CustomerService $customerService, ProjectService $projectService, TeamService $teamService, UserService $userService, ControllerHelper $helper, array $options, array $translations)
     {
@@ -237,19 +237,18 @@ final class UsersController
      * Map a user, their role and teams to the data used by the details and edit views
      *
      * @param User $user
-     * @param Role $role
+     * @param Role|false $role Role entity, or false if the user's role no longer exists
      * @param array<int, array<string, mixed>> $teams Team rows (id, name, color, teamlead)
-     * @return array{name: string, username: string, email: string, role: string|int, roleId: int, lastLogin: ?string, registrationDate: ?string, status: int, teams: array<int, array<string, mixed>>}
+     * @return array{name: string, username: string, email: string, role: string, roleId: int, lastLogin: ?string, registrationDate: ?string, status: int, teams: array<int, array<string, mixed>>}
      */
-    private function mapUserForView(User $user, Role $role, array $teams): array
+    private function mapUserForView(User $user, Role|false $role, array $teams): array
     {
-        $roleKey = strtolower($role->getName());
 
         return [
             'name'             => $user->getName(),
             'username'         => $user->getUsername(),
             'email'            => $user->getEmail(),
-            'role'             => $this->translations[$roleKey] ?? $role->getName(),
+            'role'             => $role ? ($this->translations[strtolower($role->getName())] ?? $role->getName()) : '',
             'roleId'           => $user->getRole(),
             'lastLogin'        => $user->getLastLogin(),
             'registrationDate' => $user->getRegistrationDate(),

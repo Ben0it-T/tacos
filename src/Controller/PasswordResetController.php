@@ -24,7 +24,7 @@ final class PasswordResetController
     private LoggerInterface $logger;
     /** @var array<string, int> */
     private array $options;
-    /** @var array<string, string|int> */
+    /** @var array<string, string> */
     private array $translations;
 
     /**
@@ -34,7 +34,7 @@ final class PasswordResetController
      * @param ControllerHelper $helper
      * @param LoggerInterface $logger
      * @param array<string, int> $options
-     * @param array<string, string|int> $translations
+     * @param array<string, string> $translations
      */
     public function __construct(Twig $twig, FlashMessageService $flash, PasswordRequestService $passwordRequestService, ControllerHelper $helper, LoggerInterface $logger, array $options, array $translations)
     {

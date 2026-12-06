@@ -25,7 +25,7 @@ final class ProfileController
     private ControllerHelper $helper;
     /** @var array<string, int> */
     private array $options;
-    /** @var array<string, string|int> */
+    /** @var array<string, string> */
     private array $translations;
 
 
@@ -37,7 +37,7 @@ final class ProfileController
      * @param UserService $userService
      * @param ControllerHelper $helper
      * @param array<string, int> $options
-     * @param array<string, string|int> $translations
+     * @param array<string, string> $translations
      */
     public function __construct(Twig $twig, FlashMessageService $flash, AuthService $authService, TeamService $teamService, UserService $userService, ControllerHelper $helper, array $options, array $translations)
     {
@@ -78,7 +78,7 @@ final class ProfileController
                 'name'             => $currentUser->getName(),
                 'username'         => $currentUser->getUsername(),
                 'email'            => $currentUser->getEmail(),
-                'role'             => $this->translations[strtolower($role->getName())] ?? $role->getName(),
+                'role'             => $role ? ($this->translations[strtolower($role->getName())] ?? $role->getName()) : '',
                 'roleId'           => $currentUser->getRole(),
                 'lastLogin'        => $currentUser->getLastLogin(),
                 'registrationDate' => $currentUser->getRegistrationDate(),

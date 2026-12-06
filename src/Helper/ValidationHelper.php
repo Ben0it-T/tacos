@@ -14,8 +14,7 @@ final class ValidationHelper
     public function sanitizeColor(string $string): string {
         $string = trim($string);
         $string = strtolower($string);
-        $string = preg_replace('/[^a-f0-9\#]/', '', $string);
-        return $string;
+        return preg_replace('/[^a-f0-9\#]/', '', $string) ?? '';
     }
 
     /**
@@ -38,8 +37,7 @@ final class ValidationHelper
      */
     public function sanitizeName(string $string): string {
         $string = $this->sanitizeString($string);
-        $string = preg_replace('/[^a-zA-Zà-üÀ-Ü0-9\'\-\s]/', '', $string);
-        return $string;
+        return preg_replace('/[^a-zA-Zà-üÀ-Ü0-9\'\-\s]/', '', $string) ?? '';
     }
 
     /**
@@ -50,8 +48,8 @@ final class ValidationHelper
     public function sanitizeUsername(string $string): string {
         $string = $this->sanitizeString($string);
         $string = strtolower($string);
-        $string = filter_var($string, FILTER_SANITIZE_EMAIL);
-        return $string;
+        $sanitized = filter_var($string, FILTER_SANITIZE_EMAIL);
+        return $sanitized === false ? '' : $sanitized;
     }
 
     /**
@@ -62,8 +60,8 @@ final class ValidationHelper
     public function sanitizeEmail(string $string): string {
         $string = $this->sanitizeString($string);
         $string = strtolower($string);
-        $string = filter_var($string, FILTER_SANITIZE_EMAIL);
-        return $string;
+        $sanitized = filter_var($string, FILTER_SANITIZE_EMAIL);
+        return $sanitized === false ? '' : $sanitized;
     }
 
 

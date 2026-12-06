@@ -16,7 +16,7 @@ final class ProjectService
     private ProjectRepository $projectRepository;
     private ValidationHelper $validationHelper;
     private LoggerInterface $logger;
-    /** @var array<string, string|int> */
+    /** @var array<string, string> */
     private array $translations;
 
     /**
@@ -24,7 +24,7 @@ final class ProjectService
      * @param ProjectRepository $projectRepository
      * @param ValidationHelper $validationHelper
      * @param LoggerInterface $logger
-     * @param array<string, string|int> $translations
+     * @param array<string, string> $translations
      */
     public function __construct(ActivityRepository $activityRepository, ProjectRepository $projectRepository, ValidationHelper $validationHelper, LoggerInterface $logger, array $translations) {
         $this->activityRepository = $activityRepository;

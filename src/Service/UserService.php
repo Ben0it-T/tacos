@@ -21,7 +21,7 @@ final class UserService
     private LoggerInterface $logger;
     /** @var array<string, int> */
     private array $options;
-    /** @var array<string, string|int> */
+    /** @var array<string, string> */
     private array $translations;
 
     /**
@@ -31,7 +31,7 @@ final class UserService
      * @param ValidationHelper $validationHelper
      * @param LoggerInterface $logger
      * @param array<string, int> $options loginMinLength, pwdMinLength
-     * @param array<string, string|int> $translations
+     * @param array<string, string> $translations
      */
     public function __construct(RoleRepository $roleRepository, UserRepository $userRepository, AuthService $authService, ValidationHelper $validationHelper, LoggerInterface $logger, array $options, array $translations) {
         $this->roleRepository = $roleRepository;

@@ -221,6 +221,6 @@ return array(
     'dateFormats_time_placeholder' => "hh:mm",
     'dateFormats_L' => "yyyy-MM-dd",
     'dateFormats_LT' => "HH:mm",
-    'dateFormats_startOfTheWeek' => 0,
+    'dateFormats_startOfTheWeek' => '0',
 
 );

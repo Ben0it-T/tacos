@@ -24,7 +24,7 @@ final class TimesheetService
     private LoggerInterface $logger;
     /** @var array<string, mixed> */
     private array $options;
-    /** @var array<string, string|int> */
+    /** @var array<string, string> */
     private array $translations;
 
     /**
@@ -36,7 +36,7 @@ final class TimesheetService
      * @param ValidationHelper $validationHelper
      * @param LoggerInterface $logger
      * @param array<string, mixed> $options
-     * @param array<string, string|int> $translations
+     * @param array<string, string> $translations
      */
     public function __construct(ActivityRepository $activityRepository, ProjectRepository $projectRepository, TagRepository $tagRepository, TimesheetRepository $timesheetRepository, RoundingHelper $roundingHelper, ValidationHelper $validationHelper, LoggerInterface $logger, array $options, array $translations) {
         $this->activityRepository = $activityRepository;
@@ -137,7 +137,7 @@ final class TimesheetService
             $tags = $savedParams['tags'];
         }
 
-        $startOfTheWeek = $this->translations['dateFormats_startOfTheWeek'];
+        $startOfTheWeek = (int) $this->translations['dateFormats_startOfTheWeek'];
         $day = (date('w')+(7-$startOfTheWeek))%7;
         $start = isset($start) ? $start : date("Y-m-d", strtotime('-'.$day.' days'));
         $end = isset($end) ? $end : date("Y-m-d", strtotime('+'.(6-$day).' days'));
@@ -557,7 +557,7 @@ final class TimesheetService
             }
         }
 
-        $duration = (!empty($start) && !empty($end)) ? (date_format($end,"U") - date_format($start,"U"))/60 : null;
+        $duration = ($start instanceof \DateTimeInterface && $end instanceof \DateTimeInterface) ? intdiv($end->getTimestamp() - $start->getTimestamp(), 60) : null;
         $comment = $this->validationHelper->sanitizeString($data['timesheet_edit_form_description']);
         $selectedTags = (array) ($data['timesheet_edit_form']['selectedTags'] ?? []);
         $selectedTags = array_values(array_unique(array_map('intval', $selectedTags)));
@@ -751,7 +751,7 @@ final class TimesheetService
             }
         }
 
-        $duration = (!empty($start) && !empty($end)) ? (date_format($end,"U") - date_format($start,"U"))/60 : null;
+        $duration = ($start instanceof \DateTimeInterface && $end instanceof \DateTimeInterface) ? intdiv($end->getTimestamp() - $start->getTimestamp(), 60) : null;
         $comment = $this->validationHelper->sanitizeString($data['timesheet_edit_form_description']);
         $selectedTags = (array) ($data['timesheet_edit_form']['selectedTags'] ?? []);
         $selectedTags = array_values(array_unique(array_map('intval', $selectedTags)));
@@ -945,15 +945,15 @@ final class TimesheetService
      */
     public function stopTimesheet(Timesheet $timesheet): string {
         $rounding = $this->options['rounding'];
-        $end = $timesheet->getEnd() ? date_create($timesheet->getEnd()) : new \DateTime();
+        $end = $timesheet->getEnd() ? new \DateTime($timesheet->getEnd()) : new \DateTime();
         if ($rounding['active']) $end = $this->roundingHelper->roundDateTime($end, $rounding['end']['minutes'], $rounding['end']['mode']);
 
-        $max = date_create(date("Y-m-d", strtotime($timesheet->getStart())) . " 23:59:00");
+        $max = (new \DateTime($timesheet->getStart()))->setTime(23, 59);
         if ($end > $max) {
             $end = $max;
         }
 
-        $timesheet->setEnd(date_format($end, "Y-m-d H:i"));
+        $timesheet->setEnd($end->format("Y-m-d H:i"));
         if(!$this->timesheetRepository->stopTimesheet($timesheet)) {
             return $this->translations['error_occurred'];
         }

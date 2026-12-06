@@ -16,7 +16,7 @@ final class PasswordRequestService
     private LoggerInterface $logger;
     /** @var array<string, int|string> */
     private array $options;
-    /** @var array<string, string|int> */
+    /** @var array<string, string> */
     private array $translations;
 
     /**
@@ -24,7 +24,7 @@ final class PasswordRequestService
      * @param PHPMailer $mailer
      * @param LoggerInterface $logger
      * @param array<string, int|string> $options pwdRequestRetryLifetime, pwdRequestTokenLifetime (seconds), pwdRequestSalt, pwdMinLength
-     * @param array<string, string|int> $translations
+     * @param array<string, string> $translations
      */
     public function __construct(UserRepository $userRepository, PHPMailer $mailer, LoggerInterface $logger, array $options, array $translations) {
         $this->userRepository = $userRepository;

@@ -16,14 +16,14 @@ final class ReportsController
     private Twig $twig;
     private TimesheetService $timesheetService;
     private ControllerHelper $helper;
-    /** @var array<string, string|int> */
+    /** @var array<string, string> */
     private array $translations;
 
     /**
      * @param Twig $twig
      * @param TimesheetService $timesheetService
      * @param ControllerHelper $helper
-     * @param array<string, string|int> $translations
+     * @param array<string, string> $translations
      */
     public function __construct(Twig $twig, TimesheetService $timesheetService, ControllerHelper $helper, array $translations)
     {

@@ -36,7 +36,7 @@ final class TimesheetsController
     private ControllerHelper $helper;
     /** @var array<string, mixed> */
     private array $options;
-    /** @var array<string, string|int> */
+    /** @var array<string, string> */
     private array $translations;
 
     /**
@@ -52,7 +52,7 @@ final class TimesheetsController
      * @param RoundingHelper $roundingHelper
      * @param ControllerHelper $helper
      * @param array<string, mixed> $options
-     * @param array<string, string|int> $translations
+     * @param array<string, string> $translations
      */
     public function __construct(Twig $twig, FlashMessageService $flash, ActivityService $activityService, CustomerService $customerService, ProjectService $projectService, TagService $tagService, TeamService $teamService, TimesheetService $timesheetService, UserService $userService, RoundingHelper $roundingHelper, ControllerHelper $helper, array $options, array $translations)
     {
@@ -271,8 +271,8 @@ final class TimesheetsController
             'projects'        => $this->helper->mapIdNameList($projects),
             'activities'      => $this->helper->mapIdNameList($activities),
             'tags'            => $tags,
-            'startDate'       => date_format($start,"Y-m-d H:i"),
-            'endDate'         => date("Y-m-d H:i", mktime(23, 59, 59, intval(date("n")), intval(date("j")), intval(date("Y")))),
+            'startDate'       => $start->format("Y-m-d H:i"),
+            'endDate'         => $start->format("Y-m-d") . " 23:59",
             'flashMsgSuccess' => $this->flash->getFirst('success'),
             'flashMsgError'   => $this->flash->getFirst('error'),
         ]);

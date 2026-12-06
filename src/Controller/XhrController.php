@@ -41,7 +41,7 @@ final class XhrController
 
         $currentUser = $this->helper->getCurrentUser();
         if (!$currentUser) {
-            $response->getBody()->write(json_encode([]));
+            $response->getBody()->write(json_encode([], JSON_THROW_ON_ERROR));
             return $response->withStatus(403)->withHeader('Content-Type', 'application/json');
         }
 
@@ -72,7 +72,7 @@ final class XhrController
         }
         sort($resultsList);
 
-        $response->getBody()->write(json_encode($resultsList));
+        $response->getBody()->write(json_encode($resultsList, JSON_THROW_ON_ERROR));
         return $response->withHeader('Content-Type', 'application/json');
     }
 }

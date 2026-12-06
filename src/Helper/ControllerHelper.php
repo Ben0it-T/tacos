@@ -3,6 +3,11 @@ declare(strict_types=1);
 
 namespace App\Helper;
 
+use App\Entity\Activity;
+use App\Entity\Customer;
+use App\Entity\Project;
+use App\Entity\Tag;
+use App\Entity\Team;
 use App\Entity\User;
 use App\Service\UserService;
 use App\Session\SessionStoreInterface;
@@ -63,7 +68,7 @@ final class ControllerHelper
      */
     public function getUrlFor(ServerRequestInterface $request, string $routeName, array $data = []): string
     {
-        return RouteContext::fromRequest($request)->getRouteParser()->urlFor($routeName, $data);
+        return RouteContext::fromRequest($request)->getRouteParser()->urlFor($routeName, array_map('strval', $data));
     }
 
     /**
@@ -122,15 +127,15 @@ final class ControllerHelper
     /**
      * Map entities (having getId() / getName()) to [{id,name}, ...]
      *
-     * @param array<object> $entities
+     * @param array<Activity|Customer|Project|Tag|Team|User> $entities
      * @return array<int, array{id:int, name:string}>
      */
     public function mapIdNameList(array $entities): array
     {
         return array_map(static function ($e): array {
             return [
-                'id'   => (int) $e->getId(),
-                'name' => (string) $e->getName(),
+                'id'   => $e->getId(),
+                'name' => $e->getName(),
             ];
         }, $entities);
     }
@@ -138,12 +143,12 @@ final class ControllerHelper
     /**
      * Extract ids from entities (having getId())
      *
-     * @param array<object> $entities
+     * @param array<Activity|Customer|Project|Tag|Team|User> $entities
      * @return array<int, int>
      */
     public function extractIds(array $entities): array
     {
-        return array_map(static fn($e) => (int) $e->getId(), $entities);
+        return array_map(static fn($e) => $e->getId(), $entities);
     }
 
     /**
