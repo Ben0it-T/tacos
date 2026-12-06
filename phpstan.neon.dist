@@ -7,4 +7,4 @@ parameters:
 
     tmpDir: var/tmp/phpstan
 
-    phpVersion: 80300
+    phpVersion: 80400
