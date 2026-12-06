@@ -30,6 +30,9 @@ use PHPMailer\PHPMailer\PHPMailer;
 
 use Psr\Container\ContainerInterface;
 use Psr\Http\Message\ResponseFactoryInterface;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use Psr\Http\Server\RequestHandlerInterface;
 use Psr\Log\LoggerInterface;
 
 use Slim\Csrf\Guard;
@@ -130,10 +133,31 @@ return [
     },
 
     Guard::class => function (ContainerInterface $c): Guard {
-        return new Guard(
+        $guard = new Guard(
             $c->get(ResponseFactoryInterface::class),
             '_csrf'
         );
+
+        // CSRF failure: back to the login page, which closes any open session
+        // (fixed path: never a redirect built from the request)
+        $responseFactory = $c->get(ResponseFactoryInterface::class);
+        $logger = $c->get(LoggerInterface::class);
+        $loginPath = rtrim((string) ($c->get('settings')['app']['basepath'] ?? ''), '/') . '/login';
+
+        $guard->setFailureHandler(
+            function (
+                ServerRequestInterface $request,
+                RequestHandlerInterface $handler
+            ) use ($responseFactory, $logger, $loginPath): ResponseInterface {
+                $logger->warning('[Guard] CSRF check failed', [
+                    'method' => $request->getMethod(),
+                    'path'   => $request->getUri()->getPath(),
+                ]);
+                return $responseFactory->createResponse(303)->withHeader('Location', $loginPath);
+            }
+        );
+
+        return $guard;
     },
 
     //
