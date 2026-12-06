@@ -79,8 +79,8 @@ final class TagService
      */
     public function createTag(array $data): string {
         $errorMsg = "";
-        $name = $this->validationHelper->sanitizeString($data['tag_edit_form_name']);
-        $color = $this->validationHelper->sanitizeColor($data['tag_edit_form_color'] ?? '#ffffff');
+        $name = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'tag_edit_form_name'));
+        $color = $this->validationHelper->sanitizeColor($this->validationHelper->getString($data, 'tag_edit_form_color', '#ffffff'));
         $visible = isset($data['tag_edit_form_visible']) ? 1 : 0;
 
         // Validate name
@@ -130,8 +130,8 @@ final class TagService
      */
     public function updateTag(Tag $tag, array $data): string {
         $errorMsg = "";
-        $name = $this->validationHelper->sanitizeString($data['tag_edit_form_name']);
-        $color = $this->validationHelper->sanitizeColor($data['tag_edit_form_color'] ?? '#ffffff');
+        $name = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'tag_edit_form_name'));
+        $color = $this->validationHelper->sanitizeColor($this->validationHelper->getString($data, 'tag_edit_form_color', '#ffffff'));
         $visible = isset($data['tag_edit_form_visible']) ? 1 : 0;
 
         // Validate name

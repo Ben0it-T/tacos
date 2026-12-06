@@ -179,14 +179,14 @@ final class ProjectService
     public function createProject(array $data, array $allowedCustomerIds, array $allowedTeamIds): string {
         $errorMsg = "";
         $dateFormat = $this->translations['dateFormats_date'];
-        $name = $this->validationHelper->sanitizeString($data['project_edit_form_name']);
-        $color = $this->validationHelper->sanitizeColor($data['project_edit_form_color'] ?? '#ffffff');
-        $customerId = intval($data['project_edit_form_customer']);
-        $number = $this->validationHelper->sanitizeString($data['project_edit_form_number']);
-        $comment = $this->validationHelper->sanitizeString($data['project_edit_form_description']);
-        $start = $this->validationHelper->sanitizeString($data['project_edit_form_start']);
+        $name = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'project_edit_form_name'));
+        $color = $this->validationHelper->sanitizeColor($this->validationHelper->getString($data, 'project_edit_form_color', '#ffffff'));
+        $customerId = intval($data['project_edit_form_customer'] ?? 0);
+        $number = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'project_edit_form_number'));
+        $comment = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'project_edit_form_description'));
+        $start = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'project_edit_form_start'));
         $start = !empty($start) ? date_create_from_format($dateFormat, $start) : null;
-        $end = $this->validationHelper->sanitizeString($data['project_edit_form_end']);
+        $end = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'project_edit_form_end'));
         $end = !empty($end) ? date_create_from_format($dateFormat, $end) : null;
         $selectedTeams = (array) ($data['project_edit_form']['selectedTeams'] ?? []);
         $selectedTeams = array_values(array_unique(array_map('intval', $selectedTeams)));
@@ -291,14 +291,14 @@ final class ProjectService
     public function updateProject(Project $project, array $data, array $allowedCustomerIds, array $allowedTeamIds): string {
         $errorMsg = "";
         $dateFormat = $this->translations['dateFormats_date'];
-        $name = $this->validationHelper->sanitizeString($data['project_edit_form_name']);
-        $color = $this->validationHelper->sanitizeColor($data['project_edit_form_color'] ?? '#ffffff');
-        $customerId = intval($data['project_edit_form_customer']);
-        $number = $this->validationHelper->sanitizeString($data['project_edit_form_number']);
-        $comment = $this->validationHelper->sanitizeString($data['project_edit_form_description']);
-        $start = $this->validationHelper->sanitizeString($data['project_edit_form_start']);
+        $name = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'project_edit_form_name'));
+        $color = $this->validationHelper->sanitizeColor($this->validationHelper->getString($data, 'project_edit_form_color', '#ffffff'));
+        $customerId = intval($data['project_edit_form_customer'] ?? 0);
+        $number = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'project_edit_form_number'));
+        $comment = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'project_edit_form_description'));
+        $start = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'project_edit_form_start'));
         $start = !empty($start) ? date_create_from_format($dateFormat, $start) : null;
-        $end = $this->validationHelper->sanitizeString($data['project_edit_form_end']);
+        $end = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'project_edit_form_end'));
         $end = !empty($end) ? date_create_from_format($dateFormat, $end) : null;
         $selectedTeams = (array) ($data['project_edit_form']['selectedTeams'] ?? []);
         $selectedTeams = array_values(array_unique(array_map('intval', $selectedTeams)));

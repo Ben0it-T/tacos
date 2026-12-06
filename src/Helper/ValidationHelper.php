@@ -10,12 +10,14 @@ final class ValidationHelper
      *
      * @param array<string, mixed> $data
      * @param string $key
-     * @param string $default Returned if the field is missing or not a string (e.g. a forged array)
+     * @param string $default Returned if the field is missing; a non-string value (e.g. a forged array) gives ''
      * @return string
      */
     public function getString(array $data, string $key, string $default = ''): string {
-        $value = $data[$key] ?? null;
-        return is_string($value) ? $value : $default;
+        if (!array_key_exists($key, $data)) {
+            return $default;
+        }
+        return is_string($data[$key]) ? $data[$key] : '';
     }
 
     /**

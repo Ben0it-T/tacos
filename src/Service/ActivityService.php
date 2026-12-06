@@ -191,11 +191,11 @@ final class ActivityService
      */
     public function createActivity(array $data, array $allowedProjectIds, array $allowedTeamIds, bool $canCreateGlobal): string {
         $errorMsg = "";
-        $name = $this->validationHelper->sanitizeString($data['activity_edit_form_name']);
-        $color = $this->validationHelper->sanitizeColor($data['activity_edit_form_color'] ?? '#ffffff');
-        $projectId = intval($data['activity_edit_form_project']);
-        $number = $this->validationHelper->sanitizeString($data['activity_edit_form_number']);
-        $comment = $this->validationHelper->sanitizeString($data['activity_edit_form_description']);
+        $name = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'activity_edit_form_name'));
+        $color = $this->validationHelper->sanitizeColor($this->validationHelper->getString($data, 'activity_edit_form_color', '#ffffff'));
+        $projectId = intval($data['activity_edit_form_project'] ?? 0);
+        $number = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'activity_edit_form_number'));
+        $comment = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'activity_edit_form_description'));
         $selectedTeams = (array) ($data['activity_edit_form']['selectedTeams'] ?? []);
         $selectedTeams = array_values(array_unique(array_map('intval', $selectedTeams)));
         $visible = isset($data['activity_edit_form_visible']) ? 1 : 0;
@@ -289,10 +289,10 @@ final class ActivityService
      */
     public function updateActivity(Activity $activity, array $data, array $allowedTeamIds): string {
         $errorMsg = "";
-        $name = $this->validationHelper->sanitizeString($data['activity_edit_form_name']);
-        $color = $this->validationHelper->sanitizeColor($data['activity_edit_form_color'] ?? '#ffffff');
-        $number = $this->validationHelper->sanitizeString($data['activity_edit_form_number']);
-        $comment = $this->validationHelper->sanitizeString($data['activity_edit_form_description']);
+        $name = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'activity_edit_form_name'));
+        $color = $this->validationHelper->sanitizeColor($this->validationHelper->getString($data, 'activity_edit_form_color', '#ffffff'));
+        $number = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'activity_edit_form_number'));
+        $comment = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'activity_edit_form_description'));
         $selectedTeams = (array) ($data['activity_edit_form']['selectedTeams'] ?? []);
         $selectedTeams = array_values(array_unique(array_map('intval', $selectedTeams)));
         $visible = isset($data['activity_edit_form_visible']) ? 1 : 0;

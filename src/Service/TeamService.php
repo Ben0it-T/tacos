@@ -149,11 +149,16 @@ final class TeamService
      */
     public function createTeam(array $data): string {
         $errorMsg = "";
-        $name = $this->validationHelper->sanitizeName($data['team_edit_form_name']);
-        $color = $this->validationHelper->sanitizeColor($data['team_edit_form_color'] ?? '#ffffff');
-        $members = $data['team_edit_form']['members'] ?? [];
+        $name = $this->validationHelper->sanitizeName($this->validationHelper->getString($data, 'team_edit_form_name'));
+        $color = $this->validationHelper->sanitizeColor($this->validationHelper->getString($data, 'team_edit_form_color', '#ffffff'));
+        $members = (array) ($data['team_edit_form']['members'] ?? []);
 
         foreach ($members as $key => $member) {
+            // Forged entry (not an array): ignore it
+            if (!is_array($member)) {
+                unset($members[$key]);
+                continue;
+            }
             $members[$key]['user'] = isset($member['user']) ? intval($member['user']) : 0;
             $members[$key]['teamlead'] = isset($member['teamlead']) ? intval($member['teamlead']) : 0;
         }
@@ -219,11 +224,16 @@ final class TeamService
      */
     public function updateTeam(Team $team, array $data): string {
         $errorMsg = "";
-        $name = $this->validationHelper->sanitizeName($data['team_edit_form_name']);
-        $color = $this->validationHelper->sanitizeColor($data['team_edit_form_color'] ?? '#ffffff');
-        $members = $data['team_edit_form']['members'] ?? [];
+        $name = $this->validationHelper->sanitizeName($this->validationHelper->getString($data, 'team_edit_form_name'));
+        $color = $this->validationHelper->sanitizeColor($this->validationHelper->getString($data, 'team_edit_form_color', '#ffffff'));
+        $members = (array) ($data['team_edit_form']['members'] ?? []);
 
         foreach ($members as $key => $member) {
+            // Forged entry (not an array): ignore it
+            if (!is_array($member)) {
+                unset($members[$key]);
+                continue;
+            }
             $members[$key]['user'] = isset($member['user']) ? intval($member['user']) : 0;
             $members[$key]['teamlead'] = isset($member['teamlead']) ? intval($member['teamlead']) : 0;
         }

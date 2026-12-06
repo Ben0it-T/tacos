@@ -511,12 +511,12 @@ final class TimesheetService
         $dateFormat = $this->translations['dateFormats_datetime'];
         $rounding = $this->options['rounding'];
 
-        $userId = intval($data['userId']);
-        $activityId = intval($data['timesheet_edit_form_activity']);
-        $projectId = intval($data['timesheet_edit_form_project']);
-        $startDate = $this->validationHelper->sanitizeString($data['timesheet_edit_form_start_date']);
+        $userId = intval($data['userId'] ?? 0);
+        $activityId = intval($data['timesheet_edit_form_activity'] ?? 0);
+        $projectId = intval($data['timesheet_edit_form_project'] ?? 0);
+        $startDate = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'timesheet_edit_form_start_date'));
 
-        $startTime = $this->validationHelper->sanitizeString($data['timesheet_edit_form_start_time']);
+        $startTime = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'timesheet_edit_form_start_time'));
         $start = null;
         if (!empty($startDate) && !empty($startTime)) {
             $tmp = date_create_from_format($dateFormat, $startDate . " " . $startTime);
@@ -534,7 +534,7 @@ final class TimesheetService
             }
         }
 
-        $endTime = $this->validationHelper->sanitizeString($data['timesheet_edit_form_end_time']);
+        $endTime = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'timesheet_edit_form_end_time'));
         $end = null;
         if (!empty($startDate) && !empty($endTime)) {
             $tmp = date_create_from_format($dateFormat, $startDate . " " . $endTime);
@@ -559,7 +559,7 @@ final class TimesheetService
         }
 
         $duration = ($start instanceof \DateTimeInterface && $end instanceof \DateTimeInterface) ? intdiv($end->getTimestamp() - $start->getTimestamp(), 60) : null;
-        $comment = $this->validationHelper->sanitizeString($data['timesheet_edit_form_description']);
+        $comment = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'timesheet_edit_form_description'));
         $selectedTags = (array) ($data['timesheet_edit_form']['selectedTags'] ?? []);
         $selectedTags = array_values(array_unique(array_map('intval', $selectedTags)));
 
@@ -706,11 +706,11 @@ final class TimesheetService
         $dateFormat = $this->translations['dateFormats_datetime'];
         $rounding = $this->options['rounding'];
 
-        $activityId = intval($data['timesheet_edit_form_activity']);
-        $projectId = intval($data['timesheet_edit_form_project']);
-        $startDate = $this->validationHelper->sanitizeString($data['timesheet_edit_form_start_date']);
+        $activityId = intval($data['timesheet_edit_form_activity'] ?? 0);
+        $projectId = intval($data['timesheet_edit_form_project'] ?? 0);
+        $startDate = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'timesheet_edit_form_start_date'));
 
-        $startTime = $this->validationHelper->sanitizeString($data['timesheet_edit_form_start_time']);
+        $startTime = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'timesheet_edit_form_start_time'));
         $start = null;
         if (!empty($startDate) && !empty($startTime)) {
             $tmp = date_create_from_format($dateFormat, $startDate . " " . $startTime);
@@ -728,7 +728,7 @@ final class TimesheetService
             }
         }
 
-        $endTime = $this->validationHelper->sanitizeString($data['timesheet_edit_form_end_time']);
+        $endTime = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'timesheet_edit_form_end_time'));
         $end = null;
         if (!empty($startDate) && !empty($endTime)) {
             $tmp = date_create_from_format($dateFormat, $startDate . " " . $endTime);
@@ -753,7 +753,7 @@ final class TimesheetService
         }
 
         $duration = ($start instanceof \DateTimeInterface && $end instanceof \DateTimeInterface) ? intdiv($end->getTimestamp() - $start->getTimestamp(), 60) : null;
-        $comment = $this->validationHelper->sanitizeString($data['timesheet_edit_form_description']);
+        $comment = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'timesheet_edit_form_description'));
         $selectedTags = (array) ($data['timesheet_edit_form']['selectedTags'] ?? []);
         $selectedTags = array_values(array_unique(array_map('intval', $selectedTags)));
         $currentTags = $this->tagRepository->findAllTagIdsByTimesheetId($timesheet->getId());

@@ -162,10 +162,10 @@ final class UserService
      */
     public function createUser(array $data): string {
         $errorMsg = "";
-        $name = $this->validationHelper->sanitizeName($data['user_create_form_name']);
-        $username = $this->validationHelper->sanitizeUsername($data['user_create_form_username']);
-        $email = $this->validationHelper->sanitizeEmail($data['user_create_form_email']);
-        $role = intval($data['user_create_form_role']);
+        $name = $this->validationHelper->sanitizeName($this->validationHelper->getString($data, 'user_create_form_name'));
+        $username = $this->validationHelper->sanitizeUsername($this->validationHelper->getString($data, 'user_create_form_username'));
+        $email = $this->validationHelper->sanitizeEmail($this->validationHelper->getString($data, 'user_create_form_email'));
+        $role = intval($data['user_create_form_role'] ?? 0);
 
         // Validate name
         if (!$this->validationHelper->validateName($name)) {
@@ -231,12 +231,12 @@ final class UserService
      */
     public function updateUserProfile(User $user, array $data): string {
         $errorMsg = "";
-        $name = $this->validationHelper->sanitizeName($data['user_profile_form_name']);
-        $username = $this->validationHelper->sanitizeUsername($data['user_profile_form_username']);
-        $email = $this->validationHelper->sanitizeEmail($data['user_profile_form_email']);
-        $password1 = $data['user_profile_form_password1'] ?? '';
-        $password2 = $data['user_profile_form_password2'] ?? '';
-        $currentPassword = is_string($data['user_profile_form_password_current'] ?? null) ? $data['user_profile_form_password_current'] : '';
+        $name = $this->validationHelper->sanitizeName($this->validationHelper->getString($data, 'user_profile_form_name'));
+        $username = $this->validationHelper->sanitizeUsername($this->validationHelper->getString($data, 'user_profile_form_username'));
+        $email = $this->validationHelper->sanitizeEmail($this->validationHelper->getString($data, 'user_profile_form_email'));
+        $password1 = $this->validationHelper->getString($data, 'user_profile_form_password1');
+        $password2 = $this->validationHelper->getString($data, 'user_profile_form_password2');
+        $currentPassword = $this->validationHelper->getString($data, 'user_profile_form_password_current');
 
         // Validate name
         if (!$this->validationHelper->validateName($name)) {
@@ -334,13 +334,13 @@ final class UserService
      */
     public function updateUser(User $user, array $data): string {
         $errorMsg = "";
-        $name = $this->validationHelper->sanitizeName($data['user_edit_form_name']);
-        $username = $this->validationHelper->sanitizeUsername($data['user_edit_form_username']);
-        $email = $this->validationHelper->sanitizeEmail($data['user_edit_form_email']);
-        $role = (int) $data['user_edit_form_role'];
-        $status = (int) $data['user_edit_form_status'];
-        $password1 = $data['user_edit_form_password1'] ?? '';
-        $password2 = $data['user_edit_form_password2'] ?? '';
+        $name = $this->validationHelper->sanitizeName($this->validationHelper->getString($data, 'user_edit_form_name'));
+        $username = $this->validationHelper->sanitizeUsername($this->validationHelper->getString($data, 'user_edit_form_username'));
+        $email = $this->validationHelper->sanitizeEmail($this->validationHelper->getString($data, 'user_edit_form_email'));
+        $role = (int) ($data['user_edit_form_role'] ?? 0);
+        $status = (int) ($data['user_edit_form_status'] ?? 0);
+        $password1 = $this->validationHelper->getString($data, 'user_edit_form_password1');
+        $password2 = $this->validationHelper->getString($data, 'user_edit_form_password2');
 
         // Validate name
         if (!$this->validationHelper->validateName($name)) {
