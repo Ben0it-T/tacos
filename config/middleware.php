@@ -6,6 +6,8 @@ use App\Middleware\PermissionMiddleware;
 use App\Middleware\SessionMiddleware;
 use App\Middleware\TwigCsrfMiddleware;
 
+use Psr\Log\LoggerInterface;
+
 use Slim\App;
 use Slim\Csrf\Guard;
 use Slim\Exception\HttpMethodNotAllowedException;
@@ -28,12 +30,14 @@ return function (App $app): void {
     $app->add(Guard::class);
     $app->add(SessionMiddleware::class);
 
-    // Error Handling Middleware: inside CSPMiddleware, so error responses get the security headers
+    // Error Handling Middleware: inside CSPMiddleware, so error responses get the security headers;
+    // errors logged in var/logs, with the app logger
     $settings = $container->get('settings')['error'];
     $errorMiddleware = $app->addErrorMiddleware(
         (bool)$settings['displayErrorDetails'],
         (bool)$settings['logErrors'],
-        (bool)$settings['logErrorDetails']);
+        (bool)$settings['logErrorDetails'],
+        $container->get(LoggerInterface::class));
 
     // Not Found Handler
     $errorMiddleware->setErrorHandler(
