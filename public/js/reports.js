@@ -46,6 +46,6 @@ $( document ).ready(function() {
         dateEnd = dateEnd.getFullYear() + "-" + zerofilled(dateEnd.getMonth() + 1) + "-" + zerofilled(dateEnd.getDate());
 
         $("#date").val(dateStart + " - " + dateEnd);
-        $("form").submit();
+        $(this).closest("form").trigger("submit");
     });
 });
