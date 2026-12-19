@@ -110,6 +110,7 @@ return [
         $mailer->CharSet = sprintf("%s", $settings['charset']);
         $mailer->Encoding = 'base64';
         $mailer->isHTML(true);
+        $mailer->XMailer = null;
 
         return $mailer;
     },
