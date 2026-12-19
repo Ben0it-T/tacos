@@ -15,6 +15,8 @@ date_default_timezone_set('Europe/Paris');
 $settings['app'] = [
     'baseUrl'  => '',
     'basepath' => '',
+    // Domain attribute of the session cookie: empty = cookie bound to the current host only (recommended);
+    // must stay empty with a '__Host-' session name, or the browser rejects the cookie
     'domain'   => '',
 ];
 
@@ -61,7 +63,9 @@ $settings['db'] = [
 // Session settings
 $settings['session'] = [
     'handler'  => 'files',
-    'name'     => 'tacos_sid',
+    // '__Host-' prefix: the browser accepts the cookie only if it is secure, with path=/ and no domain
+    // (app domain empty, cookie_secure true); over plain HTTP on a host other than localhost, drop the prefix
+    'name'     => '__Host-tacos_sid',
     'lifetime' =>  60 * 60 * 24,
     'cookie_secure'   => true,
     'cookie_samesite' => 'Strict'
