@@ -26,7 +26,7 @@ return function (App $app): void {
     $app->add(TwigCsrfMiddleware::class);
     $app->add(PermissionMiddleware::class);
     $app->addRoutingMiddleware();
-    $app->addBodyParsingMiddleware();
+    // No body parsing middleware: forms are parsed from $_POST by slim/psr7, no route reads JSON or XML
     $app->add(Guard::class);
     $app->add(SessionMiddleware::class);
 
