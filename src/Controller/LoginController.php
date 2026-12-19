@@ -23,6 +23,7 @@ final class LoginController
     private ValidationHelper $validationHelper;
     /** @var array<string, string> */
     private array $translations;
+    private bool $passwordReset;
 
     /**
      * @param Twig $twig
@@ -31,8 +32,9 @@ final class LoginController
      * @param ControllerHelper $helper
      * @param ValidationHelper $validationHelper
      * @param array<string, string> $translations
+     * @param bool $passwordReset Password reset by email enabled (settings auth.passwordReset)
      */
-    public function __construct(Twig $twig, FlashMessageService $flash, AuthService $authService, ControllerHelper $helper, ValidationHelper $validationHelper, array $translations)
+    public function __construct(Twig $twig, FlashMessageService $flash, AuthService $authService, ControllerHelper $helper, ValidationHelper $validationHelper, array $translations, bool $passwordReset)
     {
         $this->twig = $twig;
         $this->flash = $flash;
@@ -40,6 +42,7 @@ final class LoginController
         $this->helper = $helper;
         $this->validationHelper = $validationHelper;
         $this->translations = $translations;
+        $this->passwordReset = $passwordReset;
     }
 
     /**
@@ -59,9 +62,9 @@ final class LoginController
         }
 
         return $this->twig->render($response, 'login.html.twig', [
-            'flashMsgError'   => $this->flash->getFirst('login-error'),
-            'message'         => $this->flash->getFirst('change_password'),
-            'password_forgot_url' => $this->helper->getUrlFor($request, 'forgot_password'),
+            'flashMsgError'       => $this->flash->getFirst('login-error'),
+            'message'             => $this->flash->getFirst('change_password'),
+            'password_forgot_url' => $this->passwordReset ? $this->helper->getUrlFor($request, 'forgot_password') : '',
         ]);
     }
 

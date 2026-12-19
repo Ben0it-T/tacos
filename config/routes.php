@@ -13,11 +13,18 @@ return function (App $app) {
 
     $app->post('/logout', \App\Controller\LoginController::class . ':logoutAction')->setName('logout');
 
-    $app->get( '/forgot-password', \App\Controller\PasswordResetController::class . ':requestForm')->setName('forgot_password');
-    $app->post('/forgot-password', \App\Controller\PasswordResetController::class . ':requestAction')->setName('forgot_password_attempt');
+    // Password reset by email: routes declared only when enabled (otherwise 404, no token, no email)
+    $container = $app->getContainer();
+    if ($container === null) {
+        throw new RuntimeException('The application has no container');
+    }
+    if ((bool) ($container->get('settings')['auth']['passwordReset'] ?? true)) {
+        $app->get( '/forgot-password', \App\Controller\PasswordResetController::class . ':requestForm')->setName('forgot_password');
+        $app->post('/forgot-password', \App\Controller\PasswordResetController::class . ':requestAction')->setName('forgot_password_attempt');
 
-    $app->get( '/change-password/{key}', \App\Controller\PasswordResetController::class . ':changeForm')->setName('change_password');
-    $app->post('/change-password/{key}', \App\Controller\PasswordResetController::class . ':changeAction')->setName('change_password_attempt');
+        $app->get( '/change-password/{key}', \App\Controller\PasswordResetController::class . ':changeForm')->setName('change_password');
+        $app->post('/change-password/{key}', \App\Controller\PasswordResetController::class . ':changeAction')->setName('change_password_attempt');
+    }
 
     // has permissions to access
     $app->get( '/activities', \App\Controller\ActivitiesController::class . ':index')->setName('activities');

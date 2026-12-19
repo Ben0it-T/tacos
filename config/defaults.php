@@ -81,6 +81,8 @@ $settings['lang'] = [
 $settings['auth'] = [
     'loginMinLength' => 5,
     'pwdMinLength'   => 16,
+    // Password reset by email: false hides the "forgot password" link and does not declare its routes (404)
+    'passwordReset'  => true,
     'pwdRequestSalt' => '|----unique-phrase----|',
     'pwdRequestRetryLifetime' => 3600,
     'pwdRequestTokenLifetime' => 86400,

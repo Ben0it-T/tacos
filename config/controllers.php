@@ -85,7 +85,8 @@ return [
             $c->get(AuthService::class),
             $c->get(ControllerHelper::class),
             $c->get(ValidationHelper::class),
-            $c->get('translations')
+            $c->get('translations'),
+            (bool) ($c->get('settings')['auth']['passwordReset'] ?? true)
         );
     },
 

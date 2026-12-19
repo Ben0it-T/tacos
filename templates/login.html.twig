@@ -22,7 +22,9 @@
             </div>
             <div class="mb-3">
                 <label for="password" class="form-label">{{ trans.form_label_password }}</label>
+                {% if password_forgot_url %}
                 <span class="form-text float-end"><a href="{{ password_forgot_url }}" tabindex="4">{{ trans.form_label_password_forgot }}</a></span>
+                {% endif %}
                 <input type="password" class="form-control" id="password" name="_password" autocomplete="new-password" placeholder="{{ trans.form_label_password }}" required="required" tabindex="2">
             </div>
             <div class="mb-3">

@@ -63,6 +63,7 @@ return function (array $settings): array {
     $settings['auth']['loginMinLength'] = 7;
     $settings['auth']['pwdMinLength'] = 16;
     $settings['auth']['pwdRequestSalt'] = '|----set-your-unique-phrase----|';
+    $settings['auth']['passwordReset'] = true;  // false: no "forgot password" link, its routes answer 404, no reset email
     $settings['auth']['loginAttempts']['maxAttempts'] = 3;
     $settings['auth']['loginAttempts']['blockDelay'] = 900; // seconds
 
