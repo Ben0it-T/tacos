@@ -1,5 +1,8 @@
 ServerSignature Off
 
+# The root .htaccess denies everything: grant access to public/ only
+Require all granted
+
 # Use the front controller as index file.
 DirectoryIndex index.php
 
@@ -28,6 +31,6 @@ AddDefaultCharset UTF-8
     RewriteRule ^ index.php [QSA,L]
 </IfModule>
 
-<files .htaccess>
+<FilesMatch "^\.">
     Require all denied
-</files>
+</FilesMatch>
