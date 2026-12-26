@@ -37,6 +37,8 @@ return array(
     'error_occurred' => "Une erreur s'est produite.",
     'error_server_text' => "Votre demande n'a pas pu être traitée.",
     'error_server_title' => "Une erreur est survenue",
+    'error_too_many_attempts_text' => "Par sécurité, l'accès est bloqué temporairement. Réessayez dans quelques minutes.",
+    'error_too_many_attempts_title' => "Trop de tentatives de connexion",
 
     'form_error_credentials' => "Identifiants invalides.",
     'form_error_customer_number' => "Le numéro de client doit être compris entre 0 et 50 caractères.",
@@ -142,6 +144,8 @@ return array(
     'email_footer' => "Ceci est un message généré automatiquement. Merci de ne pas répondre; l’adresse ne sera pas lue.",
     'email_reset_subject' => "Tacos - Réinitialiser mon mot de passe",
     'email_reset_body' => "Bonjour %userName%\n\nVous avez fait une demande de réinitialisation de mot de passe.\nPour réinitialiser votre mot de passe, cliquez simplement sur le lien ci-dessous :\n\n%resetLink%\n\nSi vous n'êtes pas à l'origine de cette demande, ignorez simplement ce message.\nCordialement.",
+
+    'html_lang' => "fr",
 
     'role_admin' => "Administrateur",
     'role_teamlead' => "Chef d'équipe",

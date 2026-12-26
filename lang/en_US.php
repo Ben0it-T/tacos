@@ -37,6 +37,8 @@ return array(
     'error_occurred' => "An error has occurred.",
     'error_server_text' => "Your request could not be processed.",
     'error_server_title' => "An error occurred",
+    'error_too_many_attempts_text' => "For security reasons, access is temporarily restricted. Please try again in a few minutes.",
+    'error_too_many_attempts_title' => "Too many login attempts",
 
     'form_error_credentials'  => "Invalid credentials.",
     'form_error_customer_number' => "Customer number should be between 0 and 50 characters.",
@@ -142,6 +144,8 @@ return array(
     'email_footer' => "This is an auto generated e-mail. Please do not reply, the address will not be read.",
     'email_reset_subject' => "Tacos - Reset your password",
     'email_reset_body' => "Hello %userName%\n\nYou have requested a password reset.\nTo reset your password, simply click the link below:\n\n%resetLink%\n\nIf you are not the originator of this request, simply ignore this message.\nSincerely.",
+
+    'html_lang' => "en",
 
     'role_admin' => "Administrator",
     'role_teamlead' => "Team Leader",

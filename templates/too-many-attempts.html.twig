@@ -1,18 +1,15 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Too many login attempts{% endblock %}
+{% block title %}{{ trans.error_too_many_attempts_title }}{% endblock %}
 
 {% block content %}
     <div class="text-center my-4">
         <img src="{{ basePath }}/img/tacos.png" class="img-fluid rounded-circle mb-2" alt="tacos">
     </div>
 
-    <div class="too-many-requests  mx-auto d-block px-4 py-4">
-        <h1>Too many requests</h1>
-        <p>
-            For security reasons, access is temporarily restricted.<br>
-            Please try again in a few minutes.
-        </p>
+    <div class="login-box mx-auto d-block px-4 py-4 border rounded text-center">
+        <h1 class="form-title mb-4">{{ trans.error_too_many_attempts_title }}</h1>
+        <p class="small">{{ trans.error_too_many_attempts_text }}</p>
+        <p class="small mb-0"><a href="{{ basePath }}/">{{ trans.error_back_home }}</a></p>
     </div>
-
 {% endblock %}
