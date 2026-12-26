@@ -44,19 +44,25 @@ final class LoginAttemptsRepository
     }
 
     /**
-     * Insert login attempts
+     * Insert login attempts (the counter restarts once the window is over)
      *
      * @param int $trackingId
+     * @param int $window Seconds
      * @return bool
      */
-    public function insert(int $trackingId): bool {
+    public function insert(int $trackingId, int $window): bool {
         try {
-            $sql  = 'INSERT INTO `tacos_login_attempts` (`tracking_id`, `attempts`, `first_attempt_at`) VALUES (:trackingId, 1, NOW())';
-            $sql .= 'ON DUPLICATE KEY UPDATE attempts = attempts + 1';
+            $sql  = 'INSERT INTO `tacos_login_attempts` (`tracking_id`, `attempts`, `first_attempt_at`) VALUES (:trackingId, 1, NOW()) ';
+            // `attempts` first: MySQL evaluates the assignments from left to right
+            $sql .= 'ON DUPLICATE KEY UPDATE ';
+            $sql .= '`attempts` = IF(`first_attempt_at` < NOW() - INTERVAL :window1 SECOND, 1, `attempts` + 1), ';
+            $sql .= '`first_attempt_at` = IF(`first_attempt_at` < NOW() - INTERVAL :window2 SECOND, NOW(), `first_attempt_at`)';
 
             $stmt = $this->pdo->prepare($sql);
             $res = $stmt->execute([
-                'trackingId' => $trackingId
+                'trackingId' => $trackingId,
+                'window1'    => $window,
+                'window2'    => $window,
             ]);
 
             if (!$res) {
@@ -164,6 +170,36 @@ final class LoginAttemptsRepository
                 '[LoginAttemptsRepository] Failed to remove login attempts (exception)',
                 [
                     'trackingId'       => $trackingId,
+                    'exception_class'   => $e::class,
+                    'exception_message' => $e->getMessage(),
+                    'exception_code'    => $e->getCode(),
+                    'exception'         => $e,
+                ]
+            );
+            return false;
+        }
+    }
+
+    /**
+     * Purge old login attempts that are no longer blocked
+     *
+     * @param int $maxAge Seconds
+     * @return bool
+     */
+    public function purge(int $maxAge): bool {
+        try {
+            $sql  = 'DELETE FROM `tacos_login_attempts` WHERE `first_attempt_at` < NOW() - INTERVAL :maxAge SECOND ';
+            $sql .= 'AND (`blocked_until` IS NULL OR `blocked_until` < :now)';
+
+            $stmt = $this->pdo->prepare($sql);
+            return $stmt->execute([
+                'maxAge' => $maxAge,
+                'now'    => (new DateTimeImmutable())->format('Y-m-d H:i:s'),
+            ]);
+        } catch (\Throwable $e) {
+            $this->logger->error(
+                '[LoginAttemptsRepository] Failed to purge login attempts (exception)',
+                [
                     'exception_class'   => $e::class,
                     'exception_message' => $e->getMessage(),
                     'exception_code'    => $e->getCode(),

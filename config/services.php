@@ -43,19 +43,11 @@ return [
     },
 
     AuthService::class => function (ContainerInterface $c) {
-        $settings = $c->get('settings')['auth']['loginAttempts'] ?? [
-            'maxAttempts' => 5,
-            'blockDelay'  => 300,
-        ];
-
         return new AuthService(
             $c->get(LoginAttemptsRepository::class),
             $c->get(UserRepository::class),
             $c->get(LoggerInterface::class),
-            [
-                'maxAttempts' => $settings['maxAttempts'],
-                'blockDelay'  => $settings['blockDelay'],
-            ]
+            $c->get('settings')['auth']['loginAttempts'] ?? []
         );
     },
 

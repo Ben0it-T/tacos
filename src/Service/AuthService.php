@@ -14,25 +14,30 @@ use DateTimeImmutable;
 
 final class AuthService
 {
+    private const PURGE_AFTER = 86400; // seconds
+
     private LoginAttemptsRepository $loginAttemptsRepository;
     private UserRepository $userRepository;
     private LoggerInterface $logger;
-    /** @var array{maxAttempts: int, blockDelay: int} */
+    /** @var array{window: int, maxAttempts: int, blockDelay: int, ipMaxAttempts: int, ipBlockDelay: int} */
     private array $options;
 
     /**
      * @param LoginAttemptsRepository $loginAttemptsRepository
      * @param UserRepository $userRepository
      * @param LoggerInterface $logger
-     * @param array<string, mixed> $options Login attempts settings (maxAttempts, blockDelay in seconds)
+     * @param array<string, mixed> $options Login attempts settings (delays in seconds, ipMaxAttempts 0: no limit by IP address)
      */
     public function __construct(LoginAttemptsRepository $loginAttemptsRepository, UserRepository $userRepository, LoggerInterface $logger, array $options) {
         $this->loginAttemptsRepository = $loginAttemptsRepository;
         $this->userRepository = $userRepository;
         $this->logger = $logger;
         $this->options = [
-            'maxAttempts' => max(1, (int)($options['maxAttempts'] ?? 5)),
-            'blockDelay'  => max(1, (int)($options['blockDelay']  ?? 300)),
+            'window'        => max(1, (int)($options['window']        ?? 900)),
+            'maxAttempts'   => max(1, (int)($options['maxAttempts']   ?? 5)),
+            'blockDelay'    => max(1, (int)($options['blockDelay']    ?? 300)),
+            'ipMaxAttempts' => max(0, (int)($options['ipMaxAttempts'] ?? 20)),
+            'ipBlockDelay'  => max(1, (int)($options['ipBlockDelay']  ?? 900)),
         ];
     }
 
@@ -41,12 +46,18 @@ final class AuthService
      *
      * @param string $identifier
      * @param string $password
+     * @param string $clientAddress Client IP address (see ClientAddress)
      * @return AuthResult
      */
-    public function authenticate(string $identifier, string $password): AuthResult {
+    public function authenticate(string $identifier, string $password, string $clientAddress): AuthResult {
 
         if ($identifier === '' || $password === '') {
             return AuthResult::INVALID_CREDENTIALS;
+        }
+
+        // Before the user lookup and the Argon2id cost
+        if ($this->isIpBlocked($clientAddress)) {
+            return AuthResult::BLOCKED;
         }
 
         $user = $this->userRepository->findOneByIdentifier($identifier);
@@ -101,7 +112,9 @@ final class AuthService
             password_hash(bin2hex(random_bytes(32)), PASSWORD_ARGON2ID, $options);
         }
 
-        return $this->registerFailure($trackingId);
+        $result = $this->registerFailure($trackingId);
+
+        return $this->registerIpFailure($clientAddress) ? AuthResult::BLOCKED : $result;
     }
 
     /**
@@ -112,8 +125,13 @@ final class AuthService
      */
     private function registerFailure(int $trackingId): AuthResult
     {
-        $this->loginAttemptsRepository->insert($trackingId);
+        $this->loginAttemptsRepository->insert($trackingId, $this->options['window']);
         $attempts = $this->loginAttemptsRepository->findByTrackingId($trackingId);
+
+        // New row or new window: remove the old rows
+        if ($attempts && $attempts->getAttempts() === 1) {
+            $this->loginAttemptsRepository->purge(max(self::PURGE_AFTER, $this->options['window']));
+        }
 
         $this->logger->warning(
             '[AuthService] Invalid credentials',
@@ -137,6 +155,64 @@ final class AuthService
         }
 
         return AuthResult::INVALID_CREDENTIALS;
+    }
+
+    /**
+     * Register a failed attempt for an IP address and block it if the limit is reached
+     *
+     * @param string $clientAddress
+     * @return bool True if the address is now blocked
+     */
+    private function registerIpFailure(string $clientAddress): bool
+    {
+        if ($this->options['ipMaxAttempts'] === 0) {
+            return false;
+        }
+
+        $trackingId = $this->ipTrackingId($clientAddress);
+        $this->loginAttemptsRepository->insert($trackingId, $this->options['window']);
+        $attempts = $this->loginAttemptsRepository->findByTrackingId($trackingId);
+
+        if (!$attempts || $attempts->getAttempts() < $this->options['ipMaxAttempts']) {
+            return false;
+        }
+
+        $blockedUntil = (new DateTimeImmutable())->modify('+' . $this->options['ipBlockDelay'] . ' seconds');
+        $this->loginAttemptsRepository->block($trackingId, $blockedUntil);
+        $this->logger->warning(
+            '[AuthService] IP address has been blocked',
+            [
+                'ip'            => $clientAddress,
+                'blocked_until' => $blockedUntil->format('Y-m-d H:i:s'),
+            ]
+        );
+
+        return true;
+    }
+
+    /**
+     * Check if an IP address is blocked
+     *
+     * @param string $clientAddress
+     * @return bool
+     */
+    private function isIpBlocked(string $clientAddress): bool
+    {
+        return $this->options['ipMaxAttempts'] > 0
+            && $this->isBlocked($this->ipTrackingId($clientAddress), 'IP address');
+    }
+
+    /**
+     * Get the tracking id of an IP address: 60 bits of its hash, above any user id or crc32
+     *
+     * @param string $clientAddress
+     * @return int
+     */
+    private function ipTrackingId(string $clientAddress): int
+    {
+        $bits = (int) hexdec(substr(hash('sha256', 'ip|' . $clientAddress), 0, 15));
+
+        return 0x4000000000000000 | $bits;
     }
 
     /**
@@ -166,9 +242,10 @@ final class AuthService
      * Check if auth is blocked
      *
      * @param int $trackingId
+     * @param string $label What is tracked, for the log
      * @return bool
      */
-    public function isBlocked(int $trackingId): bool {
+    public function isBlocked(int $trackingId, string $label = 'User'): bool {
         $attempts = $this->loginAttemptsRepository->findByTrackingId($trackingId);
 
         if (! $attempts) {
@@ -186,7 +263,7 @@ final class AuthService
         if ($blockedUntil <= $now) {
             $this->loginAttemptsRepository->remove($trackingId);
             $this->logger->info(
-                '[AuthService] User has been unblocked',
+                '[AuthService] ' . $label . ' has been unblocked',
                 [
                     'tracking_id'   => $trackingId,
                     'blocked_until' => $blockedUntil->format('Y-m-d H:i:s'),

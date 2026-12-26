@@ -88,8 +88,13 @@ $settings['auth'] = [
     'pwdRequestRetryLifetime' => 3600,
     'pwdRequestTokenLifetime' => 86400,
     'loginAttempts' => [
-        'maxAttempts' => 5,
-        'blockDelay'  => 300,
+        'window'        => 900, // seconds: older failures are forgotten
+        // Same account
+        'maxAttempts'   => 5,
+        'blockDelay'    => 300, // seconds
+        // Same IP address, all accounts (0: no limit)
+        'ipMaxAttempts' => 20,
+        'ipBlockDelay'  => 900, // seconds
     ]
 ];
 

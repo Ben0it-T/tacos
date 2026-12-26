@@ -8,6 +8,7 @@ use App\Helper\ValidationHelper;
 use App\Service\AuthService;
 use App\Service\FlashMessageService;
 use App\Security\AuthResult;
+use App\Security\ClientAddress;
 
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -81,7 +82,7 @@ final class LoginController
         $data = (array) $request->getParsedBody();
         $identifier = $this->validationHelper->getString($data, '_login');
         $password   = $this->validationHelper->getString($data, '_password');
-        $result = $this->authService->authenticate($identifier, $password);
+        $result = $this->authService->authenticate($identifier, $password, ClientAddress::fromRequest($request));
 
         switch ($result) {
             case AuthResult::BLOCKED:

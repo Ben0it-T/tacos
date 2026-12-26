@@ -64,8 +64,11 @@ return function (array $settings): array {
     $settings['auth']['pwdMinLength'] = 16;
     $settings['auth']['pwdRequestSalt'] = '|----set-your-unique-phrase----|';
     $settings['auth']['passwordReset'] = true;  // false: no "forgot password" link, its routes answer 404, no reset email
-    $settings['auth']['loginAttempts']['maxAttempts'] = 3;
+    $settings['auth']['loginAttempts']['window'] = 900; // seconds: older failures are forgotten
+    $settings['auth']['loginAttempts']['maxAttempts'] = 3; // same account
     $settings['auth']['loginAttempts']['blockDelay'] = 900; // seconds
+    $settings['auth']['loginAttempts']['ipMaxAttempts'] = 20; // same IP address, all accounts (0: no limit)
+    $settings['auth']['loginAttempts']['ipBlockDelay'] = 900; // seconds
 
     // Timesheet
     // rounding mode : ceil, floor, closest, none
