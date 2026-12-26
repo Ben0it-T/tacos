@@ -1,0 +1,9 @@
+# Development files, left out of the build (git archive)
+/.editorconfig              export-ignore
+/.gitattributes             export-ignore
+/.gitignore                 export-ignore
+/build.sh                   export-ignore
+/config/env.php.dist        export-ignore
+/config/local.example.php   export-ignore
+/db                         export-ignore
+/phpstan.neon.dist          export-ignore
