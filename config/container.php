@@ -226,6 +226,7 @@ return [
                 'use_cookies'      => 1,
                 'use_only_cookies' => 1,
                 'cookie_lifetime'  => (int) $settings['session']['lifetime'],
+                'gc_maxlifetime'   => (int) $settings['session']['lifetime'],
                 'cookie_path'      => '/',
                 'cookie_domain'    => $settings['app']['domain'],
                 'cookie_secure'    => $settings['session']['cookie_secure']   ?? true,
