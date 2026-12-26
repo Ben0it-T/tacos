@@ -22,3 +22,6 @@ __*.*
 /build/
 /var/*/*
 !/var/*/.gitkeep
+
+# Outside repository
+/.notes/
