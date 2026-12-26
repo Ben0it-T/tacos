@@ -31,6 +31,9 @@ return array(
     'card_teams_visibility' => "Only visible to the following teams and all admins.",
     'card_teams_visibility_all' => "Visible to all teams. No teams have been assigned.",
 
+    'error_back_home' => "Back to Tacos",
+    'error_not_found_text' => "This address does not exist, or no longer exists.",
+    'error_not_found_title' => "Page not found",
     'error_occurred' => "An error has occurred.",
 
     'form_error_credentials'  => "Invalid credentials.",

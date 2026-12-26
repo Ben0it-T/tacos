@@ -31,6 +31,9 @@ return array(
     'card_teams_visibility' => "Visible uniquement par les équipes suivantes et les administrateurs.",
     'card_teams_visibility_all' => "Visible par toutes les équipes. Aucune équipe n'a été assignée.",
 
+    'error_back_home' => "Retour à Tacos",
+    'error_not_found_text' => "Cette adresse n'existe pas, ou n'existe plus.",
+    'error_not_found_title' => "Page introuvable",
     'error_occurred' => "Une erreur s'est produite.",
 
     'form_error_credentials' => "Identifiants invalides.",
