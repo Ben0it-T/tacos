@@ -14,12 +14,12 @@
 
     <title>Tacos | {% block title %}{% endblock %}</title>
 
-    <link href="{{ basePath }}/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-    <link href="{{ basePath }}/lib/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="{{ basePath }}/lib/datatables/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="{{ basePath }}/js/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ basePath }}/js/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="{{ basePath }}/js/vendor/datatables/dataTables.bootstrap5.min.css" rel="stylesheet">
     {% block css %}{% endblock %}
     <link href="{{ basePath }}/css/theme.css" rel="stylesheet">
-    <script nonce="{{ nonce }}" src="{{ basePath }}/lib/bootstrap/bootstrap-auto-dark-mode.js"></script>
+    <script nonce="{{ nonce }}" src="{{ basePath }}/js/vendor/bootstrap-auto-dark-mode.js"></script>
 </head>
 <body class="border-top border-primary" basepath="{{ basePath is empty ? "" : basePath }}" >
     {% block navbar %}{% endblock %}
@@ -27,11 +27,11 @@
         {% block content %}{% endblock %}
     </div>
 
-    <script nonce="{{ nonce }}" src="{{ basePath }}/lib/jquery/jquery-3.7.1.min.js"></script>
-    <script nonce="{{ nonce }}" src="{{ basePath }}/lib/popper/popper.min.js"></script>
-    <script nonce="{{ nonce }}" src="{{ basePath }}/lib/bootstrap/js/bootstrap.min.js"></script>
-    <script nonce="{{ nonce }}" src="{{ basePath }}/lib/datatables/dataTables.min.js"></script>
-    <script nonce="{{ nonce }}" src="{{ basePath }}/lib/datatables/dataTables.bootstrap5.min.js"></script>
+    <script nonce="{{ nonce }}" src="{{ basePath }}/js/vendor/jquery/jquery-3.7.1.min.js"></script>
+    <script nonce="{{ nonce }}" src="{{ basePath }}/js/vendor/popper/popper.min.js"></script>
+    <script nonce="{{ nonce }}" src="{{ basePath }}/js/vendor/bootstrap/js/bootstrap.min.js"></script>
+    <script nonce="{{ nonce }}" src="{{ basePath }}/js/vendor/datatables/dataTables.min.js"></script>
+    <script nonce="{{ nonce }}" src="{{ basePath }}/js/vendor/datatables/dataTables.bootstrap5.min.js"></script>
 
     <script nonce="{{ nonce }}" src="{{ basePath }}/js/functions.js"></script>
     {% block scripts %}{% endblock %}

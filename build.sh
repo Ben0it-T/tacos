@@ -67,12 +67,12 @@ if [ "$(grep -c '^ *RewriteCond %{HTTPS} off$' "$HTACCESS")" -ne 1 ] \
 fi
 
 #
-# Front-end libraries: every public/lib/ file used by the templates is copied
+# Front-end libraries: every public/js/vendor/ file used by the templates is copied
 #
 
 echo "Check the front-end libraries..."
 missing=0
-for file in $(grep -rhoE "lib/[^\"' ]+\.(js|css)" templates | sort -u); do
+for file in $(grep -rhoE "js/vendor/[^\"' ]+\.(js|css)" templates | sort -u); do
     if [ ! -f "$BUILD_DIR/public/$file" ]; then
         echo "public/$file: missing from the build (not committed?)." >&2
         missing=1
