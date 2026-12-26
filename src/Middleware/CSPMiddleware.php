@@ -32,6 +32,7 @@ final class CSPMiddleware implements MiddlewareInterface
             "font-src 'self'",
             "base-uri 'self'",
             "form-action 'self'",
+            "frame-ancestors 'none'",
             "manifest-src 'self'",
         ]);
         $response = $handler->handle($request);
