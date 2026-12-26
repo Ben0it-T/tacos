@@ -35,6 +35,8 @@ return array(
     'error_not_found_text' => "Cette adresse n'existe pas, ou n'existe plus.",
     'error_not_found_title' => "Page introuvable",
     'error_occurred' => "Une erreur s'est produite.",
+    'error_server_text' => "Votre demande n'a pas pu être traitée.",
+    'error_server_title' => "Une erreur est survenue",
 
     'form_error_credentials' => "Identifiants invalides.",
     'form_error_customer_number' => "Le numéro de client doit être compris entre 0 et 50 caractères.",

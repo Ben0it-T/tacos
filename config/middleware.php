@@ -12,6 +12,7 @@ use Slim\App;
 use Slim\Csrf\Guard;
 use Slim\Exception\HttpMethodNotAllowedException;
 use Slim\Exception\HttpNotFoundException;
+use Slim\Handlers\ErrorHandler;
 use Slim\Psr7\Response;
 use Slim\Views\Twig;
 
@@ -58,6 +59,23 @@ return function (App $app): void {
             return (new Response())->withStatus(302)->withHeader('Location', $url);
         }
     );
+
+    // Error page (500...)
+    // With displayErrorDetails, the detailed page of Slim stays
+    $errorHandler = $errorMiddleware->getDefaultErrorHandler();
+    if ($errorHandler instanceof ErrorHandler && !$settings['displayErrorDetails']) {
+        $errorPage = function () use ($container): string {
+            try {
+                return $container->get(Twig::class)->fetch('error.html.twig');
+            } catch (Throwable) {
+                // Twig itself fails: a page without it
+                return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Tacos | An error occurred</title></head>'
+                    . '<body><h1>An error occurred</h1></body></html>';
+            }
+        };
+        $errorHandler->registerErrorRenderer('text/html', $errorPage);
+        $errorHandler->setDefaultErrorRenderer('text/html', $errorPage);
+    }
 
     // Security headers, last: they also wrap the error pages (404, 500...)
     $app->add(CSPMiddleware::class);

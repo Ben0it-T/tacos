@@ -35,6 +35,8 @@ return array(
     'error_not_found_text' => "This address does not exist, or no longer exists.",
     'error_not_found_title' => "Page not found",
     'error_occurred' => "An error has occurred.",
+    'error_server_text' => "Your request could not be processed.",
+    'error_server_title' => "An error occurred",
 
     'form_error_credentials'  => "Invalid credentials.",
     'form_error_customer_number' => "Customer number should be between 0 and 50 characters.",
