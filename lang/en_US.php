@@ -141,6 +141,8 @@ return array(
     'form_success_restart_timesheet' => "Timesheet restarted.",
     'form_success_update' => "Saved changes.",
 
+    'form_warning_teams_without_customer_access' => "Teams without access to the customer: %teams%. Their members will only see this project if they also belong to a team of the customer.",
+
     'email_footer' => "This is an auto generated e-mail. Please do not reply, the address will not be read.",
     'email_reset_subject' => "Tacos - Reset your password",
     'email_reset_body' => "Hello %userName%\n\nYou have requested a password reset.\nTo reset your password, simply click the link below:\n\n%resetLink%\n\nIf you are not the originator of this request, simply ignore this message.\nSincerely.",

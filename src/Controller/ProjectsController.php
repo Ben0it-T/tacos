@@ -99,6 +99,7 @@ final class ProjectsController
             'teams'           => $this->helper->mapIdNameList($teams),
             'projects'        => $projects,
             'flashMsgSuccess' => $this->flash->getFirst('success'),
+            'flashMsgWarning' => $this->flash->getFirst('warning'),
             'flashMsgError'   => $this->flash->getFirst('error'),
         ]);
     }
@@ -119,13 +120,18 @@ final class ProjectsController
         }
 
         $allowedCustomerIds = $this->helper->extractIds($this->getAllowedCustomers($currentUser));
-        $allowedTeamIds = $this->helper->extractIds($this->getAllowedTeams($currentUser));
+        $allowedTeams = $this->getAllowedTeams($currentUser);
+        $allowedTeamIds = $this->helper->extractIds($allowedTeams);
 
         $data = (array) $request->getParsedBody();
         $errors = $this->projectService->createProject($data, $allowedCustomerIds, $allowedTeamIds);
 
         if ($errors === '') {
             $this->flash->add('success', $this->translations['form_success_create_project']);
+
+            $selectedTeamIds = array_map('intval', (array) ($data['project_edit_form']['selectedTeams'] ?? []));
+            $selectedTeams = array_intersect_key($allowedTeams, array_flip($selectedTeamIds));
+            $this->warnTeamsWithoutCustomerAccess((int) ($data['project_edit_form_customer'] ?? 0), $selectedTeams);
         }
         else {
             $this->flash->add('error', $errors);
@@ -281,6 +287,7 @@ final class ProjectsController
 
         if ($errors === '') {
             $this->flash->add('success', $this->translations['form_success_update']);
+            $this->warnTeamsWithoutCustomerAccess((int) $project->getCustomerId(), $this->teamService->findAllTeamsByProjectId($project->getId()));
             return $this->helper->redirect($request, $response, 'projects');
         }
 
@@ -310,6 +317,28 @@ final class ProjectsController
         unset($project);
 
         return $projects;
+    }
+
+    /**
+     * Warn if teams of the project have no access to its customer
+     * - customer without team: visible to all, no warning
+     * - customer with team: warning if a project team is not a customer team
+     *
+     * @param int $customerId
+     * @param array<int, Team> $projectTeams Team entities indexed by id
+     * @return void
+     */
+    private function warnTeamsWithoutCustomerAccess(int $customerId, array $projectTeams): void
+    {
+        $customerTeams = $this->teamService->findAllTeamsByCustomerId($customerId);
+        $teams = array_diff_key($projectTeams, $customerTeams);
+
+        if ($customerTeams === [] || $teams === []) {
+            return;
+        }
+
+        $names = implode(', ', array_map(static fn($t) => $t->getName(), $teams));
+        $this->flash->add('warning', str_replace('%teams%', $names, $this->translations['form_warning_teams_without_customer_access']));
     }
 
     private function getAccessibleProject(User $user, int $projectId, bool $strict): Project|false

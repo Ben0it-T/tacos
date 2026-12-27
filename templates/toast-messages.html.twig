@@ -9,6 +9,17 @@
         <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
     </div>
 </div>
+{% elseif flashMsgWarning is defined and flashMsgWarning is not null %}
+<div class="toast show align-items-center text-bg-warning border-0 position-fixed start-50 translate-middle-x" role="alert">
+    <div class="d-flex">
+        <div class="toast-body">
+            <i class="bi bi-exclamation-triangle"></i>
+            {% if flashMsgSuccess is not null %}{{ flashMsgSuccess|nl2br }}<br>{% endif %}
+            {{ flashMsgWarning|nl2br }}
+        </div>
+        <button type="button" class="btn-close me-2 m-auto" data-bs-theme="light" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+</div>
 {% elseif flashMsgSuccess is not null %}
 <div class="toast fade show align-items-center text-bg-success border-0 position-fixed start-50 translate-middle-x" role="alert" id="toast-message">
     <div class="d-flex">

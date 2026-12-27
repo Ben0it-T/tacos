@@ -141,6 +141,8 @@ return array(
     'form_success_restart_timesheet' => "Feuille de temps relancée.",
     'form_success_update' => "Modifications enregistrées.",
 
+    'form_warning_teams_without_customer_access' => "Équipes sans accès au client : %teams%. Leurs membres ne verront ce projet que s'ils font aussi partie d'une équipe du client.",
+
     'email_footer' => "Ceci est un message généré automatiquement. Merci de ne pas répondre; l’adresse ne sera pas lue.",
     'email_reset_subject' => "Tacos - Réinitialiser mon mot de passe",
     'email_reset_body' => "Bonjour %userName%\n\nVous avez fait une demande de réinitialisation de mot de passe.\nPour réinitialiser votre mot de passe, cliquez simplement sur le lien ci-dessous :\n\n%resetLink%\n\nSi vous n'êtes pas à l'origine de cette demande, ignorez simplement ce message.\nCordialement.",
