@@ -116,12 +116,16 @@ final class PermissionMiddleware implements MiddlewareInterface
             }
         }
 
-        // Redirect if has no permissions to access
+        // No permissions to access: 403, or login page if not logged in
         if (!$hasPermissions) {
             $response = new Response();
             if ($request->getHeaderLine('X-Requested-With') === 'XMLHttpRequest') {
                 $response->getBody()->write("403");
                 return $response->withStatus(403);
+            }
+            // Logged in: no redirect to the login page, which closes the session
+            if ($isLoggedIn) {
+                return $this->twig->render($response->withStatus(403), 'forbidden.html.twig');
             }
             $url = $routeParser->urlFor('login');
             return $response->withStatus(302)->withHeader('Location', $url);

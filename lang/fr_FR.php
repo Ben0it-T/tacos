@@ -32,6 +32,8 @@ return array(
     'card_teams_visibility_all' => "Visible par toutes les équipes. Aucune équipe n'a été assignée.",
 
     'error_back_home' => "Retour à Tacos",
+    'error_forbidden_text' => "Vous n'avez pas les droits nécessaires pour ouvrir cette page.",
+    'error_forbidden_title' => "Accès non autorisé",
     'error_not_found_text' => "Cette adresse n'existe pas, ou n'existe plus.",
     'error_not_found_title' => "Page introuvable",
     'error_occurred' => "Une erreur s'est produite.",

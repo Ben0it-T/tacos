@@ -32,6 +32,8 @@ return array(
     'card_teams_visibility_all' => "Visible to all teams. No teams have been assigned.",
 
     'error_back_home' => "Back to Tacos",
+    'error_forbidden_text' => "You do not have permission to open this page.",
+    'error_forbidden_title' => "Access denied",
     'error_not_found_text' => "This address does not exist, or no longer exists.",
     'error_not_found_title' => "Page not found",
     'error_occurred' => "An error has occurred.",
