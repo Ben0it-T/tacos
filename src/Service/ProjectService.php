@@ -125,6 +125,18 @@ final class ProjectService
         return $this->projectRepository->findAllByTeamleaderId($teamleaderId, $visible);
     }
 
+    /**
+     * Find All Projects by teamleader Id and customer id
+     *
+     * @param int  $teamleaderId
+     * @param int  $customerId
+     * @param ?int $visible
+     * @return array<int, Project> Project entities indexed by id
+     */
+    public function findAllByTeamleaderIdAndCustomerId(int $teamleaderId, int $customerId, ?int $visible = null): array {
+        return $this->projectRepository->findAllByTeamleaderIdAndCustomerId($teamleaderId, $customerId, $visible);
+    }
+
 
 
     /**

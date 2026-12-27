@@ -361,6 +361,60 @@ final class ProjectRepository
         return $projects;
     }
 
+    /**
+     * Find All Projects by teamleader Id and customer id
+     *
+     * Visibility rules:
+     *  - customer without team + project without team => visible to all
+     *  - customer without team + project with team    => visible if user is teamlead of a project team
+     *  - customer with team    + project without team => visible if user is teamlead of a customer team
+     *  - customer with team    + project with team    => visible if user is teamlead of at least one customer team AND at least one project team
+     *
+     * @param int  $teamleaderId
+     * @param int  $customerId
+     * @param ?int $visible
+     * @return array<int, Project> Project entities indexed by id
+     */
+    public function findAllByTeamleaderIdAndCustomerId(int $teamleaderId, int $customerId, ?int $visible = null): array {
+        $sql  = 'SELECT DISTINCT p.* ';
+        $sql .= 'FROM `tacos_projects` p ';
+        // customer teams + whether current user is teamlead of one of them
+        $sql .= 'LEFT JOIN `tacos_customers` c ON c.`id` = p.`customer_id` ';
+        $sql .= 'LEFT JOIN `tacos_customers_teams` ct ON ct.`customer_id` = c.`id` ';
+        $sql .= 'LEFT JOIN `tacos_users_teams` utc ON utc.`team_id` = ct.`team_id` AND utc.`user_id` = :teamleaderId1 AND utc.`teamlead` = 1 ';
+        // project teams + whether current user is teamlead of one of them
+        $sql .= 'LEFT JOIN `tacos_projects_teams` pt ON pt.`project_id` = p.`id` ';
+        $sql .= 'LEFT JOIN `tacos_users_teams` utp ON utp.`team_id` = pt.`team_id` AND utp.`user_id` = :teamleaderId2 AND utp.`teamlead` = 1 ';
+
+        $sql .= 'WHERE (ct.`team_id` IS NULL OR utc.`user_id` IS NOT NULL) '; // customer without team, or with a team led by the user
+        $sql .= 'AND (pt.`project_id` IS NULL OR utp.`user_id` IS NOT NULL) '; // project without team, or with a team led by the user
+        $sql .= 'AND p.`customer_id` = :customerId ';
+
+        if (!is_null($visible)) {
+            $sql .= 'AND p.`visible` = :visible ';
+        }
+        $sql .= 'ORDER BY p.`name` ASC';
+
+        $stmt = $this->pdo->prepare($sql);
+        $params = array(
+            'teamleaderId1' => $teamleaderId,
+            'teamleaderId2' => $teamleaderId,
+            'customerId'    => $customerId
+        );
+        if (!is_null($visible)) {
+            $params['visible'] = $visible;
+        }
+
+        $stmt->execute($params);
+        $rows = $stmt->fetchAll();
+        $projects = array();
+        foreach ($rows as $row) {
+            $projects[$row['id']] = $this->buildEntity($row);
+        }
+
+        return $projects;
+    }
+
 
 
     /**

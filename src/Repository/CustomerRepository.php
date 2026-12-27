@@ -337,6 +337,7 @@ final class CustomerRepository
      * Visibility rules:
      *  - customer without teams => visible to all
      *  - customer with team     => visible only if user is teamlead of at least one customer team
+     *  - projectsCount          => only projects without team, or with a team led by the user
      *
      * @param int $teamleaderId
      * @return array<int, array<string, mixed>> Customer rows (id, name, color, number, visible, teamsCount, projectsCount)
@@ -344,7 +345,7 @@ final class CustomerRepository
     public function findAllCustomersWithTeamsCountAndProjectsCountByTeamleaderId(int $teamleaderId): array {
         $sql  = "SELECT c.`id`, c.`name`, c.`color`, c.`number`, c.`visible`, ";
         $sql .= "COUNT(DISTINCT ct.`team_id`) AS teamsCount, ";
-        $sql .= "COUNT(DISTINCT p.`id`) AS projectsCount ";
+        $sql .= "COUNT(DISTINCT CASE WHEN pt.`project_id` IS NULL OR utp.`user_id` IS NOT NULL THEN p.`id` END) AS projectsCount ";
         $sql .= "FROM `tacos_customers` c ";
 
         // customer teams + whether current teamleader is member of one of them

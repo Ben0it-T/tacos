@@ -136,7 +136,9 @@ final class CustomersController
 
         $selectedTeams = $this->teamService->findAllTeamsByCustomerId($customer->getId());
 
-        $projects = $this->projectService->findAllByCustomerId($customer->getId());
+        $projects = $this->helper->isAdmin($currentUser)
+            ? $this->projectService->findAllByCustomerId($customer->getId())
+            : $this->projectService->findAllByTeamleaderIdAndCustomerId($currentUser->getId(), $customer->getId());
 
         return $this->twig->render($response, 'customer-details.html.twig', [
             'customer'      => $customer,
