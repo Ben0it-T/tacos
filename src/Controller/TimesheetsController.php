@@ -344,7 +344,7 @@ final class TimesheetsController
         $currentProject = !isset($projects[$timesheet->getProjectId()])
             ? $this->projectService->findProject($timesheet->getProjectId())
             : false;
-        $currentActivity = !isset($projectActivities[$timesheet->getActivityId()])
+        $currentActivity = !isset($activities[$timesheet->getActivityId()], $projectActivities[$timesheet->getActivityId()])
             ? $this->activityService->findActivity($timesheet->getActivityId())
             : false;
 

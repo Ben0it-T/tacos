@@ -75,6 +75,11 @@ final class ActivityRepository
      * Find One Activity by id and teamleader id
      * Note : accepts activities without a team
      *
+     * Visibility rules:
+     *  - activity without team => visible to all
+     *  - activity with team    => visible only if user is teamlead of at least one activity team
+     *  - project activity      => same rules AND user can access the project
+     *
      * @param int $activityId
      * @param int $teamleaderId
      * @return Activity|false Activity entity or false
@@ -85,14 +90,15 @@ final class ActivityRepository
         $sql .= 'LEFT JOIN `tacos_activities_teams` at ON at.`activity_id` = a.`id` ';
         $sql .= 'LEFT JOIN `tacos_users_teams` ut ON ut.`team_id` = at.`team_id` AND ut.`user_id` = :teamleaderId AND ut.`teamlead` = 1 ';
         $sql .= 'WHERE a.`id` = :activityId AND (ut.`user_id` IS NOT NULL OR at.`activity_id` IS NULL) ';
+        $sql .= $this->projectScopeSql(true);
         $sql .= 'LIMIT 1';
 
         $stmt = $this->pdo->prepare($sql);
 
-        $stmt->execute([
+        $stmt->execute(array_merge([
             'activityId' => $activityId,
             'teamleaderId' => $teamleaderId
-        ]);
+        ], $this->projectScopeParams($teamleaderId)));
         $row = $stmt->fetch();
 
         if ($row) {
@@ -107,6 +113,10 @@ final class ActivityRepository
      * Find One Activity by id user id is teamleader
      * Note : requires teamlead on at least one team
      *
+     * Visibility rules:
+     *  - global activity  => visible only if user is teamlead of at least one activity team
+     *  - project activity => same rule AND user can access the project
+     *
      * @param int $activityId
      * @param int $teamleaderId
      * @return Activity|false Activity entity or false
@@ -117,14 +127,15 @@ final class ActivityRepository
         $sql .= 'JOIN `tacos_activities_teams` at ON at.`activity_id` = a.`id` ';
         $sql .= 'JOIN `tacos_users_teams` ut ON ut.`team_id` = at.`team_id` AND ut.`user_id` = :teamleaderId AND ut.`teamlead` = 1 ';
         $sql .= 'WHERE a.`id` = :activityId ';
+        $sql .= $this->projectScopeSql(true);
         $sql .= 'LIMIT 1';
 
         $stmt = $this->pdo->prepare($sql);
 
-        $stmt->execute([
+        $stmt->execute(array_merge([
             'activityId' => $activityId,
             'teamleaderId' => $teamleaderId
-        ]);
+        ], $this->projectScopeParams($teamleaderId)));
         $row = $stmt->fetch();
 
         if ($row) {
@@ -273,6 +284,11 @@ final class ActivityRepository
     /**
      * Find All Activities by User Id
      *
+     * Visibility rules:
+     *  - activity without team => visible to all
+     *  - activity with team    => visible only if user is member of at least one activity team
+     *  - project activity      => same rules AND user can access the project
+     *
      * @param int  $userId
      * @param ?int $visible
      * @return array<int, Activity> Activity entities indexed by id
@@ -283,6 +299,7 @@ final class ActivityRepository
         $sql .= 'LEFT JOIN `tacos_activities_teams` at ON at.`activity_id` = a.`id` ';
         $sql .= 'LEFT JOIN `tacos_users_teams` ut ON ut.`team_id` = at.`team_id` AND ut.`user_id` = :userId ';
         $sql .= 'WHERE (ut.`user_id` IS NOT NULL OR at.`activity_id` IS NULL) ';
+        $sql .= $this->projectScopeSql();
         if (!is_null($visible)) {
             $sql .= 'AND a.`visible` = :visible ';
         }
@@ -290,7 +307,7 @@ final class ActivityRepository
 
         $stmt = $this->pdo->prepare($sql);
 
-        $params = ['userId' => $userId];
+        $params = array_merge(['userId' => $userId], $this->projectScopeParams($userId));
         if (!is_null($visible)) {
             $params['visible'] = $visible;
         }
@@ -309,6 +326,11 @@ final class ActivityRepository
     /**
      * Find All Activities by Teamleader Id
      *
+     * Visibility rules:
+     *  - activity without team => visible to all
+     *  - activity with team    => visible only if user is teamlead of at least one activity team
+     *  - project activity      => same rules AND user can access the project
+     *
      * @param int  $teamleaderId
      * @param ?int $visible
      * @return array<int, Activity> Activity entities indexed by id
@@ -319,6 +341,7 @@ final class ActivityRepository
         $sql .= 'LEFT JOIN `tacos_activities_teams` at ON at.`activity_id` = a.`id` ';
         $sql .= 'LEFT JOIN `tacos_users_teams` ut ON ut.`team_id` = at.`team_id` AND ut.`user_id` = :teamleaderId AND ut.`teamlead` = 1 ';
         $sql .= 'WHERE (ut.`user_id` IS NOT NULL OR at.`activity_id` IS NULL) ';
+        $sql .= $this->projectScopeSql(true);
         if (!is_null($visible)) {
             $sql .= 'AND a.`visible` = :visible ';
         }
@@ -326,7 +349,7 @@ final class ActivityRepository
 
         $stmt = $this->pdo->prepare($sql);
 
-        $params = ['teamleaderId' => $teamleaderId];
+        $params = array_merge(['teamleaderId' => $teamleaderId], $this->projectScopeParams($teamleaderId));
         if (!is_null($visible)) {
             $params['visible'] = $visible;
         }
@@ -428,6 +451,11 @@ final class ActivityRepository
     /**
      * Find All Activities with Teams count and Project by Teamleader id
      *
+     * Visibility rules:
+     *  - activity without team => visible to all
+     *  - activity with team    => visible only if user is teamlead of at least one activity team
+     *  - project activity      => same rules AND user can access the project
+     *
      * @param int $teamleaderId
      * @return array<int, array<string, mixed>> Activity rows (id, name, color, number, comment, visible, projectName, projectColor, teamsCount)
      */
@@ -439,14 +467,15 @@ final class ActivityRepository
         $sql .= 'LEFT JOIN `tacos_projects` p ON p.`id` = a.`project_id` ';
         $sql .= 'LEFT JOIN `tacos_activities_teams` at ON at.`activity_id` = a.`id` ';
         $sql .= 'LEFT JOIN `tacos_users_teams` ut ON ut.`team_id` = at.`team_id` AND ut.`user_id` = :teamleaderId AND ut.`teamlead` = 1 ';
-        $sql .= 'WHERE (ut.`user_id` IS NOT NULL OR at.`activity_id` IS NULL)  ';
+        $sql .= 'WHERE (ut.`user_id` IS NOT NULL OR at.`activity_id` IS NULL) ';
+        $sql .= $this->projectScopeSql(true);
         $sql .= 'GROUP BY a.`id` ';
         $sql .= 'ORDER BY a.`name` ASC';
 
         $stmt = $this->pdo->prepare($sql);
-        $stmt->execute([
+        $stmt->execute(array_merge([
             'teamleaderId' => $teamleaderId
-        ]);
+        ], $this->projectScopeParams($teamleaderId)));
         return $stmt->fetchAll();
     }
 
@@ -686,6 +715,44 @@ final class ActivityRepository
     }
 
 
+
+    /**
+     * SQL condition: global activity, or activity of a project the user can access
+     * Must be used with projectScopeParams()
+     *
+     * Visibility rules:
+     *  - global activity  => no project restriction
+     *  - project activity => visible if customer AND project are each without team, or with a team of the user
+     *
+     * @param bool $teamlead Only the teams led by the user
+     * @return string
+     */
+    private function projectScopeSql(bool $teamlead = false): string {
+        $led = $teamlead ? 'AND su.`teamlead` = 1 ' : '';
+
+        $sql  = 'AND (a.`project_id` IS NULL OR EXISTS (';
+        $sql .= 'SELECT 1 FROM `tacos_projects` sp WHERE sp.`id` = a.`project_id` ';
+        $sql .= 'AND (NOT EXISTS (SELECT 1 FROM `tacos_customers_teams` st WHERE st.`customer_id` = sp.`customer_id`) ';
+        $sql .= 'OR EXISTS (SELECT 1 FROM `tacos_customers_teams` st JOIN `tacos_users_teams` su ON su.`team_id` = st.`team_id` ';
+        $sql .= 'WHERE st.`customer_id` = sp.`customer_id` AND su.`user_id` = :scopeUserId1 ' . $led . ')) ';
+        $sql .= 'AND (NOT EXISTS (SELECT 1 FROM `tacos_projects_teams` st WHERE st.`project_id` = sp.`id`) ';
+        $sql .= 'OR EXISTS (SELECT 1 FROM `tacos_projects_teams` st JOIN `tacos_users_teams` su ON su.`team_id` = st.`team_id` ';
+        $sql .= 'WHERE st.`project_id` = sp.`id` AND su.`user_id` = :scopeUserId2 ' . $led . ')) ';
+        $sql .= ')) ';
+
+        return $sql;
+    }
+
+    /**
+     * Parameters of the SQL condition
+     * Must be used with projectScopeSql()
+     *
+     * @param int $userId
+     * @return array<string, int>
+     */
+    private function projectScopeParams(int $userId): array {
+        return ['scopeUserId1' => $userId, 'scopeUserId2' => $userId];
+    }
 
     /**
      * Creates Activity object
