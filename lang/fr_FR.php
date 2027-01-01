@@ -144,6 +144,7 @@ return array(
     'form_success_restart_timesheet' => "Feuille de temps relancée.",
     'form_success_update' => "Modifications enregistrées.",
 
+    'form_warning_team_without_teamleader' => "Cette équipe n'a pas de chef d'équipe actif : personne ne peut voir ses feuilles de temps.",
     'form_warning_teams_without_customer_access' => "Équipes sans accès au client : %teams%. Leurs membres ne verront ce projet que s'ils font aussi partie d'une équipe du client.",
 
     'email_footer' => "Ceci est un message généré automatiquement. Merci de ne pas répondre; l’adresse ne sera pas lue.",

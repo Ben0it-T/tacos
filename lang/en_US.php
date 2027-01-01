@@ -144,6 +144,7 @@ return array(
     'form_success_restart_timesheet' => "Timesheet restarted.",
     'form_success_update' => "Saved changes.",
 
+    'form_warning_team_without_teamleader' => "This team has no active team leader: nobody can see its timesheets.",
     'form_warning_teams_without_customer_access' => "Teams without access to the customer: %teams%. Their members will only see this project if they also belong to a team of the customer.",
 
     'email_footer' => "This is an auto generated e-mail. Please do not reply, the address will not be read.",

@@ -85,6 +85,7 @@ final class TeamsController
             'users'                 => $this->helper->mapIdNameList($users),
             'allowedTeamleadersIds' => $this->getAllowedTeamleadersIds(),
             'flashMsgSuccess'       => $this->flash->getFirst('success'),
+            'flashMsgWarning'       => $this->flash->getFirst('warning'),
             'flashMsgError'         => $this->flash->getFirst('error'),
         ]);
     }
@@ -106,6 +107,7 @@ final class TeamsController
 
         if ($errors === '') {
             $this->flash->add('success', $this->translations['form_success_create_team']);
+            $this->warnTeamWithoutActiveTeamleader($data);
         }
         else {
             $this->flash->add('error', $errors);
@@ -233,6 +235,7 @@ final class TeamsController
         $errors = $this->teamService->updateTeam($team, $data, $allowedMembersIds, $this->getAllowedTeamleadersIds());
         if ($errors === '') {
             $this->flash->add('success', $this->translations['form_success_update']);
+            $this->warnTeamWithoutActiveTeamleader($data);
             return $this->helper->redirect($request, $response, 'teams');
         }
 
@@ -251,6 +254,23 @@ final class TeamsController
         $teamleaders = array_filter($this->userService->findAllUsers(), fn($u) => !$this->helper->isUser($u));
 
         return $this->helper->extractIds($teamleaders);
+    }
+
+    /**
+     * Warn when the saved team has no active team leader: nobody can see its timesheets
+     *
+     * @param array<string, mixed> $data Parsed form data
+     * @return void
+     */
+    private function warnTeamWithoutActiveTeamleader(array $data): void
+    {
+        $members = (array) ($data['team_edit_form']['members'] ?? []);
+        $selectedTeamleadersIds = array_keys(array_filter($members, static fn($m) => is_array($m) && !empty($m['teamlead'])));
+        $activeUsersIds = $this->helper->extractIds($this->userService->findAllUsers(1));
+
+        if (array_intersect($selectedTeamleadersIds, $activeUsersIds, $this->getAllowedTeamleadersIds()) === []) {
+            $this->flash->add('warning', $this->translations['form_warning_team_without_teamleader']);
+        }
     }
 
     /**
