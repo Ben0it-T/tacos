@@ -169,7 +169,7 @@
                         {% if globalActivities|length > 0 %}
                             {% for globalActivity in globalActivities %}
                                 <div class="form-check py-2">
-                                    <input class="form-check-input" type="checkbox" value="{{ globalActivity.id }}" name="project_edit_form[selectedActivities][]" id="project_edit_form_selectedActivities_{{ globalActivity.id }}" {% if globalActivity.id in projectActivitiesIds %}checked="checked"{% endif %}>
+                                    <input class="form-check-input" type="checkbox" value="{{ globalActivity.id }}" name="project_edit_form[selectedActivities][]" id="project_edit_form_selectedActivities_{{ globalActivity.id }}" {% if globalActivity.id in allowedActivitiesIds %}checked="checked"{% endif %}>
                                     <label class="form-check-label" for="project_edit_form_selectedActivities_{{ globalActivity.id  }}">
                                         <div class="d-inline-flex align-items-center">
                                             <span class="badge p-1 border border-light rounded-circle" style="background-color: {{ globalActivity.color }};"><span class="visually-hidden">color</span></span>
@@ -188,7 +188,7 @@
                         {% if projectActivities|length > 0 %}
                              {% for projectActivity in projectActivities %}
                                 <div class="form-check py-2">
-                                    <input class="form-check-input" type="checkbox" value="{{ projectActivity.id }}" name="project_edit_form[selectedActivities][]" id="project_edit_form_selectedActivities_{{ projectActivity.id }}" {% if projectActivity.id in projectActivitiesIds %}checked="checked"{% endif %}>
+                                    <input class="form-check-input" type="checkbox" value="{{ projectActivity.id }}" name="project_edit_form[selectedActivities][]" id="project_edit_form_selectedActivities_{{ projectActivity.id }}" {% if projectActivity.id in allowedActivitiesIds %}checked="checked"{% endif %}>
                                     <label class="form-check-label" for="project_edit_form_selectedActivities_{{ projectActivity.id  }}">
                                         <div class="d-inline-flex align-items-center">
                                             <span class="badge p-1 border border-light rounded-circle" style="background-color: {{ projectActivity.color }};"><span class="visually-hidden">color</span></span>

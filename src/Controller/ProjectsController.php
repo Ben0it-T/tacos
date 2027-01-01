@@ -170,14 +170,13 @@ final class ProjectsController
         $globalActivities = $this->activityService->findAllGlobalActivities();
         $projectActivities = $this->activityService->findAllProjectActivitiesByProjectId($project->getId());
         $allowedActivities = $this->activityService->findAllByProjectId($project->getId());
-        $allowedActivitiesIds = array_map(static fn($a) => $a->getId(), $allowedActivities);
 
         $teams = $this->teamService->findAllTeamsByTeamleaderId($currentUser->getId());
-        $teamsIds = array_map(static fn($t) => $t->getId(), $teams);
+        $teamsIds = $this->helper->extractIds($teams);
         $usersIds = [];
         if (!empty($teamsIds)) {
             $users = $this->userService->findAllUsersInTeams($teamsIds);
-            $usersIds = array_map(static fn($u) => $u->getId(), $users);
+            $usersIds = $this->helper->extractIds($users);
         }
 
         // Get timesheets
@@ -188,14 +187,14 @@ final class ProjectsController
         list($timesheets, $duration) = $this->timesheetService->buildProjectTimesheetsSummary($criteria);
 
         return $this->twig->render($response, 'project-details.html.twig', [
-            'project'           => $project,
-            'selectedCustomer'  => $selectedCustomer,
-            'selectedTeams'   => $selectedTeams,
-            'globalActivities'  => $globalActivities,
-            'projectActivities'  => $projectActivities,
-            'allowedActivitiesIds'  => $allowedActivitiesIds,
-            'timesheets'  => $timesheets,
-            'duration'  => $duration > 0 ? $this->timesheetService->timeToString($duration) : "",
+            'project'              => $project,
+            'selectedCustomer'     => $selectedCustomer,
+            'selectedTeams'        => $selectedTeams,
+            'globalActivities'     => $globalActivities,
+            'projectActivities'    => $projectActivities,
+            'allowedActivitiesIds' => $this->helper->extractIds($allowedActivities),
+            'timesheets'           => $timesheets,
+            'duration'             => $duration > 0 ? $this->timesheetService->timeToString($duration) : "",
         ]);
     }
 
@@ -232,12 +231,10 @@ final class ProjectsController
         $teams = $this->getAllowedTeams($currentUser);
 
         $selectedTeams = $this->teamService->findAllTeamsByProjectId($project->getId());
-        $selectedTeamsIds = array_map(static fn($t) => $t->getId(), $selectedTeams);
 
         $globalActivities = $this->activityService->findAllGlobalActivities();
         $projectActivities = $this->activityService->findAllProjectActivitiesByProjectId($project->getId());
         $allowedActivities = $this->activityService->findAllByProjectId($project->getId());
-        $allowedActivitiesIds = array_map(static fn($a) => $a->getId(), $allowedActivities);
 
         $colors = $this->helper->parseColorChoices((string)($this->options['colorChoices'] ?? ''));
 
@@ -247,11 +244,11 @@ final class ProjectsController
             'currentCustomer'      => $currentCustomer,
             'customers'            => $this->helper->mapIdNameList($customers),
             'teams'                => $this->helper->mapIdNameList($teams),
-            'selectedTeams'        => $selectedTeams,
-            'selectedTeamsIds'     => $selectedTeamsIds,
+            'selectedTeams'        => $this->helper->mapIdNameList($selectedTeams),
+            'selectedTeamsIds'     => $this->helper->extractIds($selectedTeams),
             'globalActivities'     => $globalActivities,
             'projectActivities'    => $projectActivities,
-            'projectActivitiesIds' => $allowedActivitiesIds,
+            'allowedActivitiesIds' => $this->helper->extractIds($allowedActivities),
             'flashMsgSuccess'      => $this->flash->getFirst('success'),
             'flashMsgError'        => $this->flash->getFirst('error'),
         ]);
