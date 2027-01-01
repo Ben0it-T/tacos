@@ -46,9 +46,9 @@
                             <td>{{ activity.number }}</td>
                             <td>
                                 {% if activity.projectName is not empty %}
-                                    <div class="d-inline-flex align-items-center text-nowrap">
+                                    <div class="d-inline-flex align-items-center text-nowrap{% if activity.projectVisible == 0 %} text-secondary fst-italic{% endif %}">
                                         <span class="badge p-1 border border-light rounded-circle" style="background-color: {{ activity.projectColor }};"><span class="visually-hidden">color</span></span>
-                                        <span class="ms-1">{{ activity.projectName }}</span>
+                                        <span class="ms-1">{{ activity.projectName }}{% if activity.projectVisible == 0 %} ({{ trans.status_hidden|lower }}){% endif %}</span>
                                     </div>
                                 {% endif %}
                             </td>

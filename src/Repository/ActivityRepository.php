@@ -430,11 +430,11 @@ final class ActivityRepository
     /**
      * Find All Activities with Teams count and Project
      *
-     * @return array<int, array<string, mixed>> Activity rows (id, name, color, number, comment, visible, projectName, projectColor, teamsCount)
+     * @return array<int, array<string, mixed>> Activity rows (id, name, color, number, comment, visible, projectName, projectColor, projectVisible, teamsCount)
      */
     public function findAllActivitiesWithTeamsCountAndProject(): array {
         $sql  = 'SELECT a.`id`, a.`name`, a.`color`, a.`number`, a.`comment`, a.`visible`, ';
-        $sql .= 'p.`name` as projectName , p.`color` as projectColor, ';
+        $sql .= 'p.`name` as projectName , p.`color` as projectColor, p.`visible` as projectVisible, ';
         $sql .= 'COUNT(DISTINCT at.`team_id`) AS teamsCount ';
         $sql .= 'FROM `tacos_activities` a ';
         $sql .= 'LEFT JOIN `tacos_projects` p ON p.`id` = a.`project_id` ';
@@ -457,11 +457,11 @@ final class ActivityRepository
      *  - project activity      => same rules AND user can access the project
      *
      * @param int $teamleaderId
-     * @return array<int, array<string, mixed>> Activity rows (id, name, color, number, comment, visible, projectName, projectColor, teamsCount)
+     * @return array<int, array<string, mixed>> Activity rows (id, name, color, number, comment, visible, projectName, projectColor, projectVisible, teamsCount)
      */
     public function findAllActivitiesWithTeamsCountAndProjectByTeamleaderId(int $teamleaderId): array {
         $sql  = 'SELECT a.`id`, a.`name`, a.`color`, a.`number`, a.`comment`, a.`visible`, ';
-        $sql .= 'p.`name` as projectName , p.`color` as projectColor, ';
+        $sql .= 'p.`name` as projectName , p.`color` as projectColor, p.`visible` as projectVisible, ';
         $sql .= 'COUNT(DISTINCT at.`team_id`) AS teamsCount ';
         $sql .= 'FROM `tacos_activities` a ';
         $sql .= 'LEFT JOIN `tacos_projects` p ON p.`id` = a.`project_id` ';

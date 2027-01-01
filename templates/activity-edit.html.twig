@@ -55,7 +55,7 @@
                     <label for="activity_edit_form_project" class="col-form-label col-sm-3">{{ trans.form_label_project }}</label>
                     <div class="col-sm-9">
                         <select class="form-select" id="activity_edit_form_project" name="activity_edit_form_project" tabindex="3" disabled>
-                            <option value="{{ selectedProject is empty ? "" : selectedProject.id }}" selected>{{ selectedProject is empty ? "" : selectedProject.name }}</option>
+                            <option value="{{ selectedProject is empty ? "" : selectedProject.id }}" selected>{{ selectedProject is empty ? "" : selectedProject.name }}{% if selectedProject is not empty and selectedProject.visible == 0 %} ({{ trans.status_hidden|lower }}){% endif %}</option>
                         </select>
                     </div>
                 </div>

@@ -162,7 +162,7 @@ final class ActivityService
     /**
      * Find All Activities with Teams count and Project
      *
-     * @return array<int, array<string, mixed>> Activity rows (id, name, color, number, comment, visible, projectName, projectColor, teamsCount)
+     * @return array<int, array<string, mixed>> Activity rows (id, name, color, number, comment, visible, projectName, projectColor, projectVisible, teamsCount)
      */
     public function findAllActivitiesWithTeamsCountAndProject(): array {
         return $this->activityRepository->findAllActivitiesWithTeamsCountAndProject();
@@ -172,7 +172,7 @@ final class ActivityService
      * Find All Activities with Teams count and Project by Teamleader id
      *
      * @param int $teamleaderId
-     * @return array<int, array<string, mixed>> Activity rows (id, name, color, number, comment, visible, projectName, projectColor, teamsCount)
+     * @return array<int, array<string, mixed>> Activity rows (id, name, color, number, comment, visible, projectName, projectColor, projectVisible, teamsCount)
      */
     public function findAllActivitiesWithTeamsCountAndProjectByTeamleaderId(int $teamleaderId): array {
         return $this->activityRepository->findAllActivitiesWithTeamsCountAndProjectByTeamleaderId($teamleaderId);
