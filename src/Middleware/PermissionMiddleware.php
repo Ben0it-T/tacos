@@ -86,7 +86,7 @@ final class PermissionMiddleware implements MiddlewareInterface
             if ($session['auth']['isLoggedIn'] === true && $session['auth']['app'] === "tacos") {
                 $user = $this->userRepository->find($session['auth']['userId']);
                 if ($user) {
-                    $isLoggedIn = $user->getLastLogin() == $session['auth']['loginAt']
+                    $isLoggedIn = $user->getLastLogin() === $session['auth']['loginAt']
                         && hash_equals(SessionFingerprint::forUser($user), (string) ($session['auth']['pwdFingerprint'] ?? ''));
                 }
             }
