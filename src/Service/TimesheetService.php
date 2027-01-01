@@ -949,9 +949,15 @@ final class TimesheetService
         $end = $timesheet->getEnd() ? new \DateTime($timesheet->getEnd()) : new \DateTime();
         if ($rounding['active']) $end = $this->roundingHelper->roundDateTime($end, $rounding['end']['minutes'], $rounding['end']['mode']);
 
-        $max = (new \DateTime($timesheet->getStart()))->setTime(23, 59);
+        $start = new \DateTime($timesheet->getStart());
+        $max = (clone $start)->setTime(23, 59);
         if ($end > $max) {
             $end = $max;
+        }
+
+        // Rounding can put the end before the start
+        if ($end < $start) {
+            $end = $start;
         }
 
         $timesheet->setEnd($end->format("Y-m-d H:i"));
