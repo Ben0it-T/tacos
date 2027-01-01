@@ -124,7 +124,7 @@ final class TeamService
     /**
      * Find all Teams with Users count and Teamleaders
      *
-     * @return array<int, array<string, mixed>> Team rows (id, name, color, members, teamleaders)
+     * @return array<int, array<string, mixed>> Team rows (id, name, color, members, teamleaders, disabledTeamleaders)
      */
     public function findAllTeamsWithUserCountAndTeamleads(): array {
         return $this->teamRepository->findAllTeamsWithUserCountAndTeamleads();
@@ -133,7 +133,7 @@ final class TeamService
     /**
      * Find all Teams with Users count and Teamleaders by Teamleader id
      *
-     * @return array<int, array<string, mixed>> Team rows (id, name, color, members, teamleaders)
+     * @return array<int, array<string, mixed>> Team rows (id, name, color, members, teamleaders, disabledTeamleaders)
      */
     public function findAllTeamsWithUserCountAndTeamleadsByTeamleaderId(int $teamleaderId): array {
         return $this->teamRepository->findAllTeamsWithUserCountAndTeamleadsByTeamleaderId($teamleaderId);

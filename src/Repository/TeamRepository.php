@@ -281,12 +281,13 @@ final class TeamRepository
     /**
      * Find all Teams with Users count and Teamleaders
      *
-     * @return array<int, array<string, mixed>> Team rows (id, name, color, members, teamleaders)
+     * @return array<int, array<string, mixed>> Team rows (id, name, color, members, teamleaders, disabledTeamleaders)
      */
     public function findAllTeamsWithUserCountAndTeamleads(): array {
         $sql  = "SELECT t.`id`, t.`name`, t.`color`, ";
         $sql .= "COUNT(DISTINCT ut.`user_id`) AS members, ";
-        $sql .= "GROUP_CONCAT(DISTINCT IF(ut.`teamlead` = 1, u.`name`, NULL) ORDER BY u.`name` SEPARATOR ', ') AS teamleaders ";
+        $sql .= "GROUP_CONCAT(DISTINCT IF(ut.`teamlead` = 1 AND u.`enabled` = 1, u.`name`, NULL) ORDER BY u.`name` SEPARATOR ', ') AS teamleaders, ";
+        $sql .= "GROUP_CONCAT(DISTINCT IF(ut.`teamlead` = 1 AND u.`enabled` = 0, u.`name`, NULL) ORDER BY u.`name` SEPARATOR ', ') AS disabledTeamleaders ";
         $sql .= "FROM `tacos_teams` t ";
         $sql .= "LEFT JOIN `tacos_users_teams` ut ON ut.`team_id` = t.`id` ";
         $sql .= "LEFT JOIN `tacos_users` u ON u.`id` = ut.`user_id` ";
@@ -302,12 +303,13 @@ final class TeamRepository
     /**
      * Find all Teams with Users count and Teamleaders by Teamleader id
      *
-     * @return array<int, array<string, mixed>> Team rows (id, name, color, members, teamleaders)
+     * @return array<int, array<string, mixed>> Team rows (id, name, color, members, teamleaders, disabledTeamleaders)
      */
     public function findAllTeamsWithUserCountAndTeamleadsByTeamleaderId(int $teamleaderId): array {
         $sql  = "SELECT t.`id`, t.`name`, t.`color`, ";
         $sql .= "COUNT(DISTINCT ut1.`user_id`) AS members, ";
-        $sql .= "GROUP_CONCAT(DISTINCT IF(ut1.`teamlead` = 1, `tacos_users`.`name`, NULL) ORDER BY `tacos_users`.`name` SEPARATOR ', ') AS teamleaders ";
+        $sql .= "GROUP_CONCAT(DISTINCT IF(ut1.`teamlead` = 1 AND `tacos_users`.`enabled` = 1, `tacos_users`.`name`, NULL) ORDER BY `tacos_users`.`name` SEPARATOR ', ') AS teamleaders, ";
+        $sql .= "GROUP_CONCAT(DISTINCT IF(ut1.`teamlead` = 1 AND `tacos_users`.`enabled` = 0, `tacos_users`.`name`, NULL) ORDER BY `tacos_users`.`name` SEPARATOR ', ') AS disabledTeamleaders ";
         $sql .= "FROM `tacos_teams` t ";
         $sql .= "LEFT JOIN `tacos_users_teams` ut1 ON ut1.`team_id` = t.`id` ";
         $sql .= "LEFT JOIN `tacos_users` ON `tacos_users`.`id` = ut1.`user_id` ";
