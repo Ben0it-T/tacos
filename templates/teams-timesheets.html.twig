@@ -44,7 +44,7 @@
                             <select class="form-select" multiple id="users" name="users[]" tabindex="2">
                                 <option value=""></option>
                                 {% for user in users %}
-                                    <option value="{{ user.id }}" {% if user.id in selectedUsers %} selected {% endif %} >{{ user.name }}</option>
+                                    <option value="{{ user.id }}" {% if user.id in selectedUsers %} selected {% endif %} >{{ user.name }}{% if user.id in disabledUsersIds %} ({{ trans.status_inactive|lower }}){% endif %}</option>
                                 {% endfor %}
                             </select>
                         </div>

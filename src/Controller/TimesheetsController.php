@@ -178,6 +178,7 @@ final class TimesheetsController
         // Users
         $users = $this->userService->findAllUsersInTeams($teamsIds);
         $usersIds = array_map(static fn($u) => $u->getId(), $users);
+        $disabledUsers = array_filter($users, static fn($u) => $u->getEnabled() !== 1);
         $queryParams['users'] = $this->cleanQueryParamIds($queryParams['users'], $usersIds);
 
         // Projects
@@ -232,6 +233,7 @@ final class TimesheetsController
             'selectedActivities' => $queryParams['activities'],
             'selectedTags'       => $queryParams['tags'],
             'users'              => $this->helper->mapIdNameList($users),
+            'disabledUsersIds'   => $this->helper->extractIds($disabledUsers),
             'projects'           => $this->helper->mapIdNameList($projects),
             'activities'         => $this->helper->mapIdNameList($activities),
             'tags'               => $tags,
