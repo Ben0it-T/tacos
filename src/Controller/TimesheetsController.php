@@ -92,18 +92,15 @@ final class TimesheetsController
 
         // Projects
         $projects = $this->projectService->findAllByUserId($currentUser->getId(), 1);
-        $projectsIds = array_map(static fn($p) => $p->getId(), $projects);
-        $queryParams['projects'] = $this->cleanQueryParamIds($queryParams['projects'], $projectsIds);
+        $queryParams['projects'] = $this->cleanQueryParamIds($queryParams['projects'], $this->helper->extractIds($projects));
 
         // Activities
         $activities = $this->activityService->findAllByUserId($currentUser->getId(), 1);
-        $activitiesIds = array_map(static fn($a) => $a->getId(), $activities);
-        $queryParams['activities'] = $this->cleanQueryParamIds($queryParams['activities'], $activitiesIds);
+        $queryParams['activities'] = $this->cleanQueryParamIds($queryParams['activities'], $this->helper->extractIds($activities));
 
         // Tags
         $tags = $this->tagService->findAllVisible();
-        $tagsIds = array_map(static fn($t) => $t->getId(), $tags);
-        $queryParams['tags'] = $this->cleanQueryParamIds($queryParams['tags'], $tagsIds);
+        $queryParams['tags'] = $this->cleanQueryParamIds($queryParams['tags'], $this->helper->extractIds($tags));
 
         // Store params
         $this->helper->setSessionValue('timesheets', [
@@ -145,7 +142,7 @@ final class TimesheetsController
             'selectedTags'       => $queryParams['tags'],
             'projects'           => $this->helper->mapIdNameList($projects),
             'activities'         => $this->helper->mapIdNameList($activities),
-            'tags'               => $tags,
+            'tags'               => $this->helper->mapIdNameList($tags),
             'timesheets'         => $timesheets,
             'duration'           => $duration > 0 ? $this->timesheetService->timeToString($duration) : "",
             'flashMsgSuccess'    => $this->flash->getFirst('success'),
