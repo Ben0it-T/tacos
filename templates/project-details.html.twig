@@ -46,9 +46,9 @@
                         <tr>
                             <th scope="row">{{ trans.table_row_customer }}</th>
                             <td>
-                                <div class="d-inline-flex align-items-center text-nowrap">
+                                <div class="d-inline-flex align-items-center text-nowrap{% if selectedCustomer.visible == 0 %} text-secondary fst-italic{% endif %}">
                                     <span class="badge p-1 border border-light rounded-circle" style="background-color: {{ selectedCustomer.color }};"><span class="visually-hidden">color</span></span>
-                                    <span class="ms-1">{{ selectedCustomer.name }}</span>
+                                    <span class="ms-1">{{ selectedCustomer.name }}{% if selectedCustomer.visible == 0 %} ({{ trans.status_hidden|lower }}){% endif %}</span>
                                 </div>
                             </td>
                         </tr>
@@ -112,9 +112,9 @@
                 {% for globalActivity in globalActivities %}
                     {% if globalActivity.id in allowedActivitiesIds %}
                     <li>
-                        <div class="d-inline-flex align-items-center">
+                        <div class="d-inline-flex align-items-center{% if globalActivity.visible == 0 %} text-secondary fst-italic{% endif %}">
                             <span class="badge p-1 border border-light rounded-circle" style="background-color: {{ globalActivity.color }};"><span class="visually-hidden">color</span></span>
-                            <span class="ms-1">{{ globalActivity.name }}</span>
+                            <span class="ms-1">{{ globalActivity.name }}{% if globalActivity.visible == 0 %} ({{ trans.status_hidden|lower }}){% endif %}</span>
                             {% if globalActivity.number is not empty %}<span class="ms-1 form-text">({{ globalActivity.number}})</span>{% endif %}
                         </div>
                     </li>
@@ -128,9 +128,9 @@
                 {% for projectActivity in projectActivities %}
                     {% if projectActivity.id in allowedActivitiesIds %}
                     <li>
-                        <div class="d-inline-flex align-items-center">
+                        <div class="d-inline-flex align-items-center{% if projectActivity.visible == 0 %} text-secondary fst-italic{% endif %}">
                             <span class="badge p-1 border border-light rounded-circle" style="background-color: {{ projectActivity.color }};"><span class="visually-hidden">color</span></span>
-                            <span class="ms-1">{{ projectActivity.name }}</span>
+                            <span class="ms-1">{{ projectActivity.name }}{% if projectActivity.visible == 0 %} ({{ trans.status_hidden|lower }}){% endif %}</span>
                             {% if projectActivity.number is not empty %}<span class="ms-1 form-text">({{ projectActivity.number}})</span>{% endif %}
                         </div>
                     </li>

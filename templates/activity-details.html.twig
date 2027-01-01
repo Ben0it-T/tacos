@@ -39,9 +39,9 @@
                             <th scope="row">{{ trans.table_row_project }}</th>
                             <td>
                                 {% if selectedProject.name is defined %}
-                                    <div class="d-inline-flex align-items-center text-nowrap">
+                                    <div class="d-inline-flex align-items-center text-nowrap{% if selectedProject.visible == 0 %} text-secondary fst-italic{% endif %}">
                                         <span class="badge p-1 border border-light rounded-circle" style="background-color: {{ selectedProject.color }};"><span class="visually-hidden">color</span></span>
-                                        <span class="ms-1">{{ selectedProject.name }}</span>
+                                        <span class="ms-1">{{ selectedProject.name }}{% if selectedProject.visible == 0 %} ({{ trans.status_hidden|lower }}){% endif %}</span>
                                     </div>
                                 {% endif %}
                             </td>
