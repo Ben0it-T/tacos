@@ -304,9 +304,10 @@ final class ProjectService
      * @param array<string, mixed> $data Parsed form data
      * @param array<int, int> $allowedCustomerIds Customer ids the user is allowed to use
      * @param array<int, int> $allowedTeamIds Team ids the user is allowed to use
+     * @param bool $teamRequired Whether the project must keep at least one team
      * @return string $errorMsg
      */
-    public function updateProject(Project $project, array $data, array $allowedCustomerIds, array $allowedTeamIds): string {
+    public function updateProject(Project $project, array $data, array $allowedCustomerIds, array $allowedTeamIds, bool $teamRequired): string {
         $errorMsg = "";
         $dateFormat = $this->translations['dateFormats_date'];
         $name = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'project_edit_form_name'));
@@ -356,6 +357,11 @@ final class ProjectService
             $selectedTeams,
             array_diff($currentTeamIds, $allowedTeamIds)
         )));
+
+        // Without a team, the project would be open to everyone with access to the customer
+        if ($teamRequired && $selectedTeams === []) {
+            $errorMsg .= str_replace("%fieldName%", $this->translations['form_label_selected_teams'], $this->translations['form_error_empty_fields']) . "\n";
+        }
 
         // Validate activities scope
         $allowedActivityIds = array_merge(

@@ -283,8 +283,9 @@ final class ProjectsController
 
         $allowedCustomerIds = $this->helper->extractIds($this->getAllowedCustomers($currentUser));
         $allowedTeamIds = $this->helper->extractIds($this->getAllowedTeams($currentUser));
+        $teamRequired = !$this->helper->isAdmin($currentUser); // Admins may leave a project without a team, team leaders may not
 
-        $errors = $this->projectService->updateProject($project, $data, $allowedCustomerIds, $allowedTeamIds);
+        $errors = $this->projectService->updateProject($project, $data, $allowedCustomerIds, $allowedTeamIds, $teamRequired);
 
         if ($errors === '') {
             $this->flash->add('success', $this->translations['form_success_update']);
