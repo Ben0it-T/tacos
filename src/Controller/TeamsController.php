@@ -79,12 +79,13 @@ final class TeamsController
         $colors = $this->helper->parseColorChoices((string)($this->options['colorChoices'] ?? ''));
 
         return $this->twig->render($response, 'teams.html.twig', [
-            'canCreateTeam'   => $this->helper->isAdmin($currentUser),
-            'colors'          => $colors,
-            'teams'           => $teams,
-            'users'           => $this->helper->mapIdNameList($users),
-            'flashMsgSuccess' => $this->flash->getFirst('success'),
-            'flashMsgError'   => $this->flash->getFirst('error'),
+            'canCreateTeam'         => $this->helper->isAdmin($currentUser),
+            'colors'                => $colors,
+            'teams'                 => $teams,
+            'users'                 => $this->helper->mapIdNameList($users),
+            'allowedTeamleadersIds' => $this->getAllowedTeamleadersIds(),
+            'flashMsgSuccess'       => $this->flash->getFirst('success'),
+            'flashMsgError'         => $this->flash->getFirst('error'),
         ]);
     }
 
@@ -99,7 +100,7 @@ final class TeamsController
     public function createAction(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
     {
         $data = (array) $request->getParsedBody();
-        $errors = $this->teamService->createTeam($data);
+        $errors = $this->teamService->createTeam($data, $this->getAllowedTeamleadersIds());
 
         if ($errors === '') {
             $this->flash->add('success', $this->translations['form_success_create_team']);
@@ -184,15 +185,15 @@ final class TeamsController
         $colors = $this->helper->parseColorChoices((string)($this->options['colorChoices'] ?? ''));
 
         return $this->twig->render($response, 'team-edit.html.twig', [
-            'team'             => $team,
-            'colors'           => $colors,
-            'users'            => $this->helper->mapIdNameList($users),
-            'teamMembers'      => $teamMembers,
-            'teamMembersIds'   => $teamMembersIds,
-            'teamleaders'      => $teamleaders,
-            'flashMsgSuccess'  => $this->flash->getFirst('success'),
-            'flashMsgError'    => $this->flash->getFirst('error'),
-
+            'team'                  => $team,
+            'colors'                => $colors,
+            'users'                 => $this->helper->mapIdNameList($users),
+            'teamMembers'           => $teamMembers,
+            'teamMembersIds'        => $teamMembersIds,
+            'teamleaders'           => $teamleaders,
+            'allowedTeamleadersIds' => $this->getAllowedTeamleadersIds(),
+            'flashMsgSuccess'       => $this->flash->getFirst('success'),
+            'flashMsgError'         => $this->flash->getFirst('error'),
         ]);
     }
 
@@ -222,7 +223,7 @@ final class TeamsController
         }
 
         $data = (array) $request->getParsedBody();
-        $errors = $this->teamService->updateTeam($team, $data);
+        $errors = $this->teamService->updateTeam($team, $data, $this->getAllowedTeamleadersIds());
         if ($errors === '') {
             $this->flash->add('success', $this->translations['form_success_update']);
             return $this->helper->redirect($request, $response, 'teams');
@@ -233,6 +234,18 @@ final class TeamsController
     }
 
     // Helpers
+    /**
+     * Get ids of the users allowed to lead a team: team leaders and admins (by role), disabled users included
+     *
+     * @return array<int, int> User ids
+     */
+    private function getAllowedTeamleadersIds(): array
+    {
+        $teamleaders = array_filter($this->userService->findAllUsers(), fn($u) => !$this->helper->isUser($u));
+
+        return $this->helper->extractIds($teamleaders);
+    }
+
     /**
      * Add edit and view links to each team row
      *

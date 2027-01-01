@@ -81,7 +81,7 @@
                         <select class="form-select" id="team_edit_form_users" name="team_edit_form_users" tabindex="3">
                             <option selected value=""></option>
                             {% for user in users %}
-                                <option value="{{ user.id }}" {% if user.id in teamMembersIds %}hidden{% endif %}>{{ user.name }}</option>
+                                <option value="{{ user.id }}" data-can-lead="{{ user.id in allowedTeamleadersIds ? 1 : 0 }}" {% if user.id in teamMembersIds %}hidden{% endif %}>{{ user.name }}</option>
                             {% endfor %}
                         </select>
                         <div class="form-text">{{ trans.form_text_add_user }}</div>
@@ -100,8 +100,8 @@
                         <div class="col-sm-9 offset-sm-3 border border-secondary-subtle">
                             <div class="form-check py-2 d-flex align-items-center ps-0">
                                 <input type="hidden" id="team_edit_form_members_{{ member.id }}_user" name="team_edit_form[members][{{ member.id }}][user]" value="1" required="required">
-                                <input class="form-check-input mt-0 ms-0 me-2" type="checkbox" id="team_edit_form_members_{{ member.id }}_teamlead" name="team_edit_form[members][{{ member.id }}][teamlead]" value="1" {% if member.teamlead == 1 %}checked="checked"{% endif %}>
-                                <label class="form-check-label mb-0" for="team_edit_form_members_{{ member.id }}_teamlead">{{ member.name }}</label>
+                                <input class="form-check-input mt-0 ms-0 me-2{% if member.id not in allowedTeamleadersIds %} bg-secondary{% endif %}" type="checkbox" id="team_edit_form_members_{{ member.id }}_teamlead" name="team_edit_form[members][{{ member.id }}][teamlead]" value="1" {% if member.id not in allowedTeamleadersIds %}disabled{% elseif member.teamlead == 1 %}checked="checked"{% endif %}>
+                                <label class="form-check-label mb-0 opacity-100" for="team_edit_form_members_{{ member.id }}_teamlead">{{ member.name }}</label>
                                 <button type="button" class="btn-remove-member btn btn-light btn-sm d-inline-flex ms-auto" value="{{ member.id }}">
                                     <i class="bi bi-trash"></i>
                                 </button>

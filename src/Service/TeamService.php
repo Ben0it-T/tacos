@@ -145,9 +145,10 @@ final class TeamService
      * Create new Team
      *
      * @param array<string, mixed> $data Parsed form data
+     * @param array<int, int> $allowedTeamleadersIds User ids allowed to lead a team
      * @return string $errorMsg
      */
-    public function createTeam(array $data): string {
+    public function createTeam(array $data, array $allowedTeamleadersIds): string {
         $errorMsg = "";
         $name = $this->validationHelper->sanitizeName($this->validationHelper->getString($data, 'team_edit_form_name'));
         $color = $this->validationHelper->sanitizeColor($this->validationHelper->getString($data, 'team_edit_form_color', '#ffffff'));
@@ -160,7 +161,8 @@ final class TeamService
                 continue;
             }
             $members[$key]['user'] = isset($member['user']) ? intval($member['user']) : 0;
-            $members[$key]['teamlead'] = isset($member['teamlead']) ? intval($member['teamlead']) : 0;
+            // Simple users cannot lead a team
+            $members[$key]['teamlead'] = !empty($member['teamlead']) && in_array($key, $allowedTeamleadersIds, true) ? 1 : 0;
         }
 
         // Validate name
@@ -220,9 +222,10 @@ final class TeamService
      *
      * @param Team $team
      * @param array<string, mixed> $data Parsed form data
+     * @param array<int, int> $allowedTeamleadersIds User ids allowed to lead a team
      * @return string $errorMsg
      */
-    public function updateTeam(Team $team, array $data): string {
+    public function updateTeam(Team $team, array $data, array $allowedTeamleadersIds): string {
         $errorMsg = "";
         $name = $this->validationHelper->sanitizeName($this->validationHelper->getString($data, 'team_edit_form_name'));
         $color = $this->validationHelper->sanitizeColor($this->validationHelper->getString($data, 'team_edit_form_color', '#ffffff'));
@@ -235,7 +238,8 @@ final class TeamService
                 continue;
             }
             $members[$key]['user'] = isset($member['user']) ? intval($member['user']) : 0;
-            $members[$key]['teamlead'] = isset($member['teamlead']) ? intval($member['teamlead']) : 0;
+            // Simple users cannot lead a team
+            $members[$key]['teamlead'] = !empty($member['teamlead']) && in_array($key, $allowedTeamleadersIds, true) ? 1 : 0;
         }
 
         // Validate name

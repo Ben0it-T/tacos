@@ -118,7 +118,7 @@ return array(
     'form_text_add_team' => "Restricts visibility to the selected teams.",
     'form_text_add_user' => "Add a new user to the team by selecting it from the list. Afterwards you can decide if the user should become a teamlead.",
     'form_text_global_activities' => "If the setting is off, times can only be recorded with project-specific activities.",
-    'form_text_members' => "The selected / highlighted users are team leaders.",
+    'form_text_members' => "Check the team leaders. Only users with the 'Team Leader' or 'Administrator' role can be checked.",
     'form_text_visible' => "If the setting is off, the object is not displayed in dropdown-boxes and list-views.",
 
     'form_title_create_activity' => "Create new activity",

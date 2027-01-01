@@ -103,7 +103,7 @@
                                 <select class="form-select" id="team_edit_form_users" name="team_edit_form_users" tabindex="3">
                                     <option selected value=""></option>
                                     {% for user in users %}
-                                        <option value="{{ user.id }}">{{ user.name }}</option>
+                                        <option value="{{ user.id }}" data-can-lead="{{ user.id in allowedTeamleadersIds ? 1 : 0 }}">{{ user.name }}</option>
                                     {% endfor %}
                                 </select>
                                 <div class="form-text">{{ trans.form_text_add_user }}</div>

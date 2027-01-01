@@ -118,7 +118,7 @@ return array(
     'form_text_add_team' => "Limite la visibilité aux équipes sélectionnées.",
     'form_text_add_user' => "Ajoutez un nouvel utilisateur à l'équipe en le sélectionnant dans la liste. Ensuite, vous pouvez décider si l'utilisateur doit devenir chef d'équipe.",
     'form_text_global_activities' => "Si le paramètre est désactivé, les temps ne peuvent être enregistrés qu'avec des activités spécifiques au projet.",
-    'form_text_members' => "Les utilisateurs sélectionnés / mis en évidence sont des chefs d'équipe.",
+    'form_text_members' => "Cochez les chefs d'équipe. Seuls les utilisateurs ayant le rôle « Chef d'équipe » ou « Administrateur » peuvent être cochés.",
     'form_text_visible' => "Si le paramètre est désactivé, l'objet n'est pas affiché dans les listes déroulantes et les vues en liste.",
 
     'form_title_create_activity' => "Créer une nouvelle activité",
