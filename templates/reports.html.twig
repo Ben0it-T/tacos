@@ -104,7 +104,7 @@
                     <tr>
                         <td class="pe-5">{{ key is empty ? '---' : key }}</td>
                         <td width="450px;">
-                            <div class="progress" role="progressbar" aria-label="Default striped example" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress" role="progressbar" aria-label="{{ key is empty ? '---' : key }}" aria-valuenow="{{ val }}" aria-valuemin="0" aria-valuemax="100">
                                 <div class="progress-bar progress-bar-striped" style="width: {{ val }}%"></div>
                             </div>
                         </td>
