@@ -330,10 +330,8 @@ final class TimesheetsController
         $tags = $this->tagService->findAllVisible();
 
         $selectedTags = $this->tagService->findAllByTimesheetId($timesheet->getId());
-        $selectedTagsIds = array_map(static fn($t) => $t->getId(), $selectedTags);
 
         $projectActivities = $this->activityService->findAllByUserIdAndProjectId($currentUser->getId(), $timesheet->getProjectId(), 1);
-        $projectActivitiesIds = $this->helper->extractIds($projectActivities);
 
         // Keep current project/activity selectable even if no longer available
         $currentProject = !isset($projects[$timesheet->getProjectId()])
@@ -348,8 +346,8 @@ final class TimesheetsController
             'currentProject'       => $currentProject,
             'currentActivity'      => $currentActivity,
             'selectedTags'         => $selectedTags,
-            'projectActivitiesIds' => $projectActivitiesIds,
-            'selectedTagsIds'      => $selectedTagsIds,
+            'projectActivitiesIds' => $this->helper->extractIds($projectActivities),
+            'selectedTagsIds'      => $this->helper->extractIds($selectedTags),
             'durationTmp'          => $this->timesheetService->timeToString($timesheet->getDuration()),
             'customers'            => $this->helper->mapIdNameList($customers),
             'projects'             => $this->helper->mapIdNameList($projects),
