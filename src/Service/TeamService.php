@@ -145,10 +145,11 @@ final class TeamService
      * Create new Team
      *
      * @param array<string, mixed> $data Parsed form data
+     * @param array<int, int> $allowedMembersIds User ids allowed as members
      * @param array<int, int> $allowedTeamleadersIds User ids allowed to lead a team
      * @return string $errorMsg
      */
-    public function createTeam(array $data, array $allowedTeamleadersIds): string {
+    public function createTeam(array $data, array $allowedMembersIds, array $allowedTeamleadersIds): string {
         $errorMsg = "";
         $name = $this->validationHelper->sanitizeName($this->validationHelper->getString($data, 'team_edit_form_name'));
         $color = $this->validationHelper->sanitizeColor($this->validationHelper->getString($data, 'team_edit_form_color', '#ffffff'));
@@ -176,6 +177,11 @@ final class TeamService
         // Validate color
         if (!$this->validationHelper->validateColor($color)) {
             $errorMsg .= str_replace("%fieldName%", $this->translations['form_label_color'], $this->translations['form_error_format']) . "\n";
+        }
+
+        // Validate members
+        if (array_diff(array_keys($members), $allowedMembersIds) !== []) {
+            $errorMsg .= str_replace("%fieldName%", $this->translations['form_label_members'], $this->translations['form_error_not_allowed']) . "\n";
         }
 
         if ($errorMsg !== '') {
@@ -222,10 +228,11 @@ final class TeamService
      *
      * @param Team $team
      * @param array<string, mixed> $data Parsed form data
+     * @param array<int, int> $allowedMembersIds User ids allowed as members
      * @param array<int, int> $allowedTeamleadersIds User ids allowed to lead a team
      * @return string $errorMsg
      */
-    public function updateTeam(Team $team, array $data, array $allowedTeamleadersIds): string {
+    public function updateTeam(Team $team, array $data, array $allowedMembersIds, array $allowedTeamleadersIds): string {
         $errorMsg = "";
         $name = $this->validationHelper->sanitizeName($this->validationHelper->getString($data, 'team_edit_form_name'));
         $color = $this->validationHelper->sanitizeColor($this->validationHelper->getString($data, 'team_edit_form_color', '#ffffff'));
@@ -253,6 +260,11 @@ final class TeamService
         // Validate color
         if (!$this->validationHelper->validateColor($color)) {
             $errorMsg .= str_replace("%fieldName%", $this->translations['form_label_color'], $this->translations['form_error_format']) . "\n";
+        }
+
+        // Validate members
+        if (array_diff(array_keys($members), $allowedMembersIds) !== []) {
+            $errorMsg .= str_replace("%fieldName%", $this->translations['form_label_members'], $this->translations['form_error_not_allowed']) . "\n";
         }
 
         if ($errorMsg !== '') {

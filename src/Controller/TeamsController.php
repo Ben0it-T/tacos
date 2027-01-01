@@ -100,7 +100,9 @@ final class TeamsController
     public function createAction(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
     {
         $data = (array) $request->getParsedBody();
-        $errors = $this->teamService->createTeam($data, $this->getAllowedTeamleadersIds());
+        $allowedMembersIds = $this->helper->extractIds($this->userService->findAllUsers(1));
+
+        $errors = $this->teamService->createTeam($data, $allowedMembersIds, $this->getAllowedTeamleadersIds());
 
         if ($errors === '') {
             $this->flash->add('success', $this->translations['form_success_create_team']);
@@ -223,7 +225,12 @@ final class TeamsController
         }
 
         $data = (array) $request->getParsedBody();
-        $errors = $this->teamService->updateTeam($team, $data, $this->getAllowedTeamleadersIds());
+        $allowedMembersIds = array_merge(
+            $this->helper->extractIds($this->userService->findAllUsers(1)),
+            array_column($this->userService->findAllUsersByTeamId($team->getId()), 'id') // Current members stay allowed, even disabled
+        );
+
+        $errors = $this->teamService->updateTeam($team, $data, $allowedMembersIds, $this->getAllowedTeamleadersIds());
         if ($errors === '') {
             $this->flash->add('success', $this->translations['form_success_update']);
             return $this->helper->redirect($request, $response, 'teams');
