@@ -187,9 +187,10 @@ final class ActivityService
      * @param array<int, int> $allowedProjectIds Project ids the user is allowed to use
      * @param array<int, int> $allowedTeamIds Team ids the user is allowed to use
      * @param bool $canCreateGlobal Whether an activity without project (global) may be created (admin only)
+     * @param bool $teamRequired Whether at least one team must be selected
      * @return string $errorMsg
      */
-    public function createActivity(array $data, array $allowedProjectIds, array $allowedTeamIds, bool $canCreateGlobal): string {
+    public function createActivity(array $data, array $allowedProjectIds, array $allowedTeamIds, bool $canCreateGlobal, bool $teamRequired): string {
         $errorMsg = "";
         $name = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'activity_edit_form_name'));
         $color = $this->validationHelper->sanitizeColor($this->validationHelper->getString($data, 'activity_edit_form_color', '#ffffff'));
@@ -228,6 +229,10 @@ final class ActivityService
         // Validate teams scope
         if (array_diff($selectedTeams, $allowedTeamIds) !== []) {
             $errorMsg .= str_replace("%fieldName%", $this->translations['form_label_selected_teams'], $this->translations['form_error_not_allowed']) . "\n";
+        }
+
+        if ($teamRequired && $selectedTeams === []) {
+            $errorMsg .= str_replace("%fieldName%", $this->translations['form_label_selected_teams'], $this->translations['form_error_empty_fields']) . "\n";
         }
 
         // Validate number
@@ -285,9 +290,10 @@ final class ActivityService
      * @param Activity $activity
      * @param array<string, mixed> $data Parsed form data
      * @param array<int, int> $allowedTeamIds Team ids the user is allowed to use
+     * @param bool $teamRequired Whether the activity must keep at least one team
      * @return string $errorMsg
      */
-    public function updateActivity(Activity $activity, array $data, array $allowedTeamIds): string {
+    public function updateActivity(Activity $activity, array $data, array $allowedTeamIds, bool $teamRequired): string {
         $errorMsg = "";
         $name = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'activity_edit_form_name'));
         $color = $this->validationHelper->sanitizeColor($this->validationHelper->getString($data, 'activity_edit_form_color', '#ffffff'));
@@ -323,6 +329,10 @@ final class ActivityService
             $selectedTeams,
             array_diff($currentTeamIds, $allowedTeamIds)
         )));
+
+        if ($teamRequired && $selectedTeams === []) {
+            $errorMsg .= str_replace("%fieldName%", $this->translations['form_label_selected_teams'], $this->translations['form_error_empty_fields']) . "\n";
+        }
 
         if ($errorMsg !== '') {
             return $errorMsg;

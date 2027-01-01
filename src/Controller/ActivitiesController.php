@@ -109,9 +109,10 @@ final class ActivitiesController
         $allowedProjectIds = $this->helper->extractIds($this->getAllowedProjects($currentUser));
         $allowedTeamIds = $this->helper->extractIds($this->getAllowedTeams($currentUser));
         $canCreateGlobal = $this->helper->isAdmin($currentUser);
+        $teamRequired = !$this->helper->isAdmin($currentUser); // Admins may create an activity without a team, team leaders may not
 
         $data = (array) $request->getParsedBody();
-        $errors = $this->activityService->createActivity($data, $allowedProjectIds, $allowedTeamIds, $canCreateGlobal);
+        $errors = $this->activityService->createActivity($data, $allowedProjectIds, $allowedTeamIds, $canCreateGlobal, $teamRequired);
 
         if ($errors === '') {
             $this->flash->add('success', $this->translations['form_success_create_activity']);
@@ -230,8 +231,9 @@ final class ActivitiesController
         $data = (array) $request->getParsedBody();
 
         $allowedTeamIds = $this->helper->extractIds($this->getAllowedTeams($currentUser));
+        $teamRequired = !$this->helper->isAdmin($currentUser); // Admins may leave an activity without a team, team leaders may not
 
-        $errors = $this->activityService->updateActivity($activity, $data, $allowedTeamIds);
+        $errors = $this->activityService->updateActivity($activity, $data, $allowedTeamIds, $teamRequired);
         if ($errors === '') {
             $this->flash->add('success', $this->translations['form_success_update']);
             return $this->helper->redirect($request, $response, 'activities');
