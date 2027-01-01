@@ -176,7 +176,7 @@ final class TimesheetsController
         $teamsIds = array_map(static fn($t) => $t->getId(), $teams);
 
         // Users
-        $users = $this->userService->findAllUsersInTeams($teamsIds, 1);
+        $users = $this->userService->findAllUsersInTeams($teamsIds);
         $usersIds = array_map(static fn($u) => $u->getId(), $users);
         $queryParams['users'] = $this->cleanQueryParamIds($queryParams['users'], $usersIds);
 
@@ -622,7 +622,7 @@ final class TimesheetsController
         $teamsIds = array_map(static fn($t) => $t->getId(), $teams);
 
         // Re-check the filters stored in session against the current scope of the teamlead (same as indexTeams)
-        $users = $this->userService->findAllUsersInTeams($teamsIds, 1);
+        $users = $this->userService->findAllUsersInTeams($teamsIds);
         $usersIds = array_map(static fn($u) => $u->getId(), $users);
         $criteria['users'] = $this->cleanQueryParamIds($criteria['users'], $usersIds);
 
