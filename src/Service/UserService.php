@@ -406,6 +406,11 @@ final class UserService
             ]
         );
 
+        // Simple users (role 1) cannot lead a team
+        if ($role === 1 && !$this->userRepository->removeTeamLeadership($user)) {
+            return $this->translations['error_occurred'];
+        }
+
         if ($password1 !== "") {
             $user->setPassword($this->hashPassword($password1));
             if (!$this->userRepository->updatePasswordHash($user)) {

@@ -617,6 +617,48 @@ final class UserRepository
     }
 
     /**
+     * Remove a User from the leaders of all their Teams (they remain a member)
+     *
+     * @param User $user
+     * @return bool
+     */
+    public function removeTeamLeadership(User $user): bool {
+        try {
+            $stmt = $this->pdo->prepare('UPDATE `tacos_users_teams` SET `teamlead` = 0 WHERE `user_id` = :userId');
+            $res = $stmt->execute([
+                'userId' => $user->getId()
+            ]);
+
+            if (!$res) {
+                $this->logger->error(
+                    '[UserRepository] Failed to remove team leadership (execute returned false)',
+                    [
+                        'id'        => $user->getId(),
+                        'name'      => $user->getName(),
+                        'errorInfo' => $stmt->errorInfo(),
+                    ]
+                );
+                return false;
+            }
+
+            return true;
+        } catch (\Throwable $e) {
+            $this->logger->error(
+                '[UserRepository] Failed to remove team leadership (exception)',
+                [
+                    'id'                => $user->getId(),
+                    'name'              => $user->getName(),
+                    'exception_class'   => $e::class,
+                    'exception_message' => $e->getMessage(),
+                    'exception_code'    => $e->getCode(),
+                    'exception'         => $e,
+                ]
+            );
+            return false;
+        }
+    }
+
+    /**
      * Update User password hash
      *
      * @param User $user
