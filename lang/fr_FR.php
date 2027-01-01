@@ -50,6 +50,7 @@ return array(
     'form_error_format' => "Le champ '%fieldName%' n'est pas renseigné au format attendu.",
     'form_error_name' => "Le nom doit être compris entre 5 et 180 caractères.",
     'form_error_not_allowed' => "Le champ '%fieldName%' contient une valeur non autorisée.",
+    'form_error_own_role_status' => "Vous ne pouvez pas modifier votre propre rôle ni votre propre statut.",
     'form_error_password_current' => "Le mot de passe actuel est incorrect.",
     'form_error_password_current_required' => "Saisissez votre mot de passe actuel pour modifier l'email ou le mot de passe.",
     'form_error_password_not_egal' => "Les mots de passe ne sont pas identiques.",

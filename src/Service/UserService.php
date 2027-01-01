@@ -330,9 +330,10 @@ final class UserService
      *
      * @param User $user
      * @param array<string, mixed> $data Parsed form data
+     * @param bool $isOwnAccount True if the admin edits their own account
      * @return string $errorMsg
      */
-    public function updateUser(User $user, array $data): string {
+    public function updateUser(User $user, array $data, bool $isOwnAccount): string {
         $errorMsg = "";
         $name = $this->validationHelper->sanitizeName($this->validationHelper->getString($data, 'user_edit_form_name'));
         $username = $this->validationHelper->sanitizeUsername($this->validationHelper->getString($data, 'user_edit_form_username'));
@@ -366,6 +367,11 @@ final class UserService
         // Validate role
         if (!$this->validationHelper->validateRole($role)) {
             $errorMsg .= str_replace("%fieldName%", $this->translations['form_label_role'], $this->translations['form_error_format']) . "\n";
+        }
+
+        // Admins cannot change their own role or status, so an active admin always remains
+        if ($isOwnAccount && ($role !== $user->getRole() || $status !== $user->getEnabled())) {
+            $errorMsg .= $this->translations['form_error_own_role_status'] . "\n";
         }
 
         if ($password1 !== "") {

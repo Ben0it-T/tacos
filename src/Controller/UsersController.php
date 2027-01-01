@@ -188,7 +188,7 @@ final class UsersController
         $isOwnAccount = $currentUser !== null && $currentUser->getId() === $user->getId();
         $fingerprintBefore = SessionFingerprint::forUser($user);
 
-        $errors = $this->userService->updateUser($user, $data);
+        $errors = $this->userService->updateUser($user, $data, $isOwnAccount);
 
         // Own password changed: log out and ask to log in again
         if ($errors === '' && $isOwnAccount && SessionFingerprint::forUser($user) !== $fingerprintBefore) {

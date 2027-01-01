@@ -50,6 +50,7 @@ return array(
     'form_error_format' => "Field '%fieldName%' not filled in expected format.",
     'form_error_name' => "Name should be between 5 and 180 characters.",
     'form_error_not_allowed' => "Field '%fieldName%' contains a value that is not allowed.",
+    'form_error_own_role_status' => "You cannot change your own role or status.",
     'form_error_password_current' => "Current password is incorrect.",
     'form_error_password_current_required' => "Enter your current password to change your email or password.",
     'form_error_password_not_egal' => "Passwords are not equal.",
