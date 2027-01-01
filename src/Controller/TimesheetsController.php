@@ -170,28 +170,24 @@ final class TimesheetsController
 
         // Teams
         $teams = $this->teamService->findAllTeamsByTeamleaderId($currentUser->getId());
-        $teamsIds = array_map(static fn($t) => $t->getId(), $teams);
 
         // Users
-        $users = $this->userService->findAllUsersInTeams($teamsIds);
-        $usersIds = array_map(static fn($u) => $u->getId(), $users);
+        $users = $this->userService->findAllUsersInTeams($this->helper->extractIds($teams));
+        $usersIds = $this->helper->extractIds($users);
         $disabledUsers = array_filter($users, static fn($u) => $u->getEnabled() !== 1);
         $queryParams['users'] = $this->cleanQueryParamIds($queryParams['users'], $usersIds);
 
         // Projects
         $projects = $this->projectService->findAllByTeamleaderId($currentUser->getId(), 1);
-        $projectsIds = array_map(static fn($p) => $p->getId(), $projects);
-        $queryParams['projects'] = $this->cleanQueryParamIds($queryParams['projects'], $projectsIds);
+        $queryParams['projects'] = $this->cleanQueryParamIds($queryParams['projects'], $this->helper->extractIds($projects));
 
         // Activities
         $activities = $this->activityService->findAllByTeamleaderId($currentUser->getId(), 1);
-        $activitiesIds = array_map(static fn($a) => $a->getId(), $activities);
-        $queryParams['activities'] = $this->cleanQueryParamIds($queryParams['activities'], $activitiesIds);
+        $queryParams['activities'] = $this->cleanQueryParamIds($queryParams['activities'], $this->helper->extractIds($activities));
 
         // Tags
         $tags = $this->tagService->findAllVisible();
-        $tagsIds = array_map(static fn($t) => $t->getId(), $tags);
-        $queryParams['tags'] = $this->cleanQueryParamIds($queryParams['tags'], $tagsIds);
+        $queryParams['tags'] = $this->cleanQueryParamIds($queryParams['tags'], $this->helper->extractIds($tags));
 
         // Store filters
         $this->helper->setSessionValue('teamsTimesheets', [
@@ -233,7 +229,7 @@ final class TimesheetsController
             'disabledUsersIds'   => $this->helper->extractIds($disabledUsers),
             'projects'           => $this->helper->mapIdNameList($projects),
             'activities'         => $this->helper->mapIdNameList($activities),
-            'tags'               => $tags,
+            'tags'               => $this->helper->mapIdNameList($tags),
             'timesheets'         => $timesheets,
             'duration'           => $duration > 0 ? $this->timesheetService->timeToString($duration) : "",
             'flashMsgSuccess'    => $this->flash->getFirst('success'),
@@ -618,24 +614,20 @@ final class TimesheetsController
         }
 
         $teams = $this->teamService->findAllTeamsByTeamleaderId($currentUser->getId());
-        $teamsIds = array_map(static fn($t) => $t->getId(), $teams);
 
         // Re-check the filters stored in session against the current scope of the teamlead (same as indexTeams)
-        $users = $this->userService->findAllUsersInTeams($teamsIds);
-        $usersIds = array_map(static fn($u) => $u->getId(), $users);
+        $users = $this->userService->findAllUsersInTeams($this->helper->extractIds($teams));
+        $usersIds = $this->helper->extractIds($users);
         $criteria['users'] = $this->cleanQueryParamIds($criteria['users'], $usersIds);
 
         $projects = $this->projectService->findAllByTeamleaderId($currentUser->getId(), 1);
-        $projectsIds = array_map(static fn($p) => $p->getId(), $projects);
-        $criteria['projects'] = $this->cleanQueryParamIds($criteria['projects'], $projectsIds);
+        $criteria['projects'] = $this->cleanQueryParamIds($criteria['projects'], $this->helper->extractIds($projects));
 
         $activities = $this->activityService->findAllByTeamleaderId($currentUser->getId(), 1);
-        $activitiesIds = array_map(static fn($a) => $a->getId(), $activities);
-        $criteria['activities'] = $this->cleanQueryParamIds($criteria['activities'], $activitiesIds);
+        $criteria['activities'] = $this->cleanQueryParamIds($criteria['activities'], $this->helper->extractIds($activities));
 
         $tags = $this->tagService->findAllVisible();
-        $tagsIds = array_map(static fn($t) => $t->getId(), $tags);
-        $criteria['tags'] = $this->cleanQueryParamIds($criteria['tags'], $tagsIds);
+        $criteria['tags'] = $this->cleanQueryParamIds($criteria['tags'], $this->helper->extractIds($tags));
 
         $criteria['users'] = empty($criteria['users']) ? $usersIds : $criteria['users'];
 
