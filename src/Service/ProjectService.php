@@ -186,9 +186,10 @@ final class ProjectService
      * @param array<string, mixed> $data Parsed form data
      * @param array<int, int> $allowedCustomerIds Customer ids the user is allowed to use
      * @param array<int, int> $allowedTeamIds Team ids the user is allowed to use
+     * @param bool $teamRequired Whether at least one team must be selected
      * @return string $errorMsg
      */
-    public function createProject(array $data, array $allowedCustomerIds, array $allowedTeamIds): string {
+    public function createProject(array $data, array $allowedCustomerIds, array $allowedTeamIds, bool $teamRequired): string {
         $errorMsg = "";
         $dateFormat = $this->translations['dateFormats_date'];
         $name = $this->validationHelper->sanitizeString($this->validationHelper->getString($data, 'project_edit_form_name'));
@@ -228,6 +229,11 @@ final class ProjectService
         // Validate teams scope
         if (array_diff($selectedTeams, $allowedTeamIds) !== []) {
             $errorMsg .= str_replace("%fieldName%", $this->translations['form_label_selected_teams'], $this->translations['form_error_not_allowed']) . "\n";
+        }
+
+        // Without a team, a team leader could no longer edit the project
+        if ($teamRequired && $selectedTeams === []) {
+            $errorMsg .= str_replace("%fieldName%", $this->translations['form_label_selected_teams'], $this->translations['form_error_empty_fields']) . "\n";
         }
 
         // Validate number

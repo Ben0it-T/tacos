@@ -122,9 +122,10 @@ final class ProjectsController
         $allowedCustomerIds = $this->helper->extractIds($this->getAllowedCustomers($currentUser));
         $allowedTeams = $this->getAllowedTeams($currentUser);
         $allowedTeamIds = $this->helper->extractIds($allowedTeams);
+        $teamRequired = !$this->helper->isAdmin($currentUser); // Admins may create a project without a team, team leaders may not
 
         $data = (array) $request->getParsedBody();
-        $errors = $this->projectService->createProject($data, $allowedCustomerIds, $allowedTeamIds);
+        $errors = $this->projectService->createProject($data, $allowedCustomerIds, $allowedTeamIds, $teamRequired);
 
         if ($errors === '') {
             $this->flash->add('success', $this->translations['form_success_create_project']);
