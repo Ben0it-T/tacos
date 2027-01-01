@@ -100,17 +100,16 @@ final class PermissionMiddleware implements MiddlewareInterface
         }
         else if ($isLoggedIn) {
             $role = $user->getRole();
-            // check if user is teamlead of one or more Teams (tacos_users_teams)
-            if ($role == 1 && in_array($routeName, $userRoutes)) {
+            // Only the role opens pages: leading a team (tacos_users_teams) sets the scope, not the access
+            if ($role === 1 && in_array($routeName, $userRoutes)) {
                 $routeNames = $userRoutes;
                 $hasPermissions = true;
             }
-            else if ($role == 2 && in_array($routeName, $teamLeadRoutes)) {
-                // role = TeamLead OR user is teamlead of one or more Teams (tacos_users_teams)
+            else if ($role === 2 && in_array($routeName, $teamLeadRoutes)) {
                 $routeNames = $teamLeadRoutes;
                 $hasPermissions = true;
             }
-            else if ($role == 3 && in_array($routeName, $adminRoutes)) {
+            else if ($role === 3 && in_array($routeName, $adminRoutes)) {
                 $routeNames = $adminRoutes;
                 $hasPermissions = true;
             }
