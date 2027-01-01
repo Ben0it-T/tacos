@@ -87,7 +87,7 @@
                                     <li>
                                         <div class="d-inline-flex align-items-center {% if customer.visible == 0 %}text-secondary fst-italic{% endif %}">
                                             <span class="badge p-1 border border-light rounded-circle" style="background-color: {{ customer.color }};"><span class="visually-hidden">color</span></span>
-                                            <span class="ms-1">{{ customer.name }}</span>
+                                            <span class="ms-1">{{ customer.name }}{% if customer.visible == 0 %} ({{ trans.status_hidden|lower }}){% endif %}</span>
                                         </div>
                                     </li>
                                 {% endfor %}
@@ -124,14 +124,14 @@
                             <td {% if project.visible == false %}class="text-secondary fst-italic"{% endif %}>
                                 <div class="d-inline-flex align-items-center text-nowrap">
                                     <span class="badge p-1 border border-light rounded-circle" style="background-color: {{ project.color }};"><span class="visually-hidden">color</span></span>
-                                    <span class="ms-1">{{ project.name }}</span>
+                                    <span class="ms-1">{{ project.name }}{% if project.visible == 0 %} ({{ trans.status_hidden|lower }}){% endif %}</span>
                                 </div>
                             </td>
                             <td {% if project.visible == false %}class="text-secondary fst-italic"{% endif %}>{{ project.number }}</td>
-                            <td>
+                            <td {% if project.customerVisible == 0 %}class="text-secondary fst-italic"{% endif %}>
                                 <div class="d-inline-flex align-items-center text-nowrap">
                                     <span class="badge p-1 border border-light rounded-circle" style="background-color: {{ project.customerColor }};"><span class="visually-hidden">color</span></span>
-                                    <span class="ms-1">{{ project.customerName }}</span>
+                                    <span class="ms-1">{{ project.customerName }}{% if project.customerVisible == 0 %} ({{ trans.status_hidden|lower }}){% endif %}</span>
                                 </div>
                             </td>
                             <td>

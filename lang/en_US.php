@@ -82,7 +82,6 @@ return array(
     'form_label_format_pcent' => "% of column total (%)",
     'form_label_format_number' => "% of column total (number)",
     'form_label_global_activities' => "Allow global activities",
-    'form_label_hidden' => "hidden",
     'form_label_login' => "Username",
     'form_label_members' => "Members",
     'form_label_name' => "Name",
@@ -158,6 +157,7 @@ return array(
     'role_user' => "User",
 
     'status_active' => "Active",
+    'status_hidden' => "Hidden",
     'status_inactive' => "Inactive",
 
     'table_caption_activities_admin' => "Activities",

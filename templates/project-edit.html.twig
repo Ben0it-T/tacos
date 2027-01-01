@@ -58,7 +58,7 @@
                         <select class="form-select" id="project_edit_form_customer" name="project_edit_form_customer" required="required" tabindex="3">
                             <option value=""></option>
                             {% if currentCustomer %}
-                                <option value="{{ currentCustomer.id }}" selected>{{ currentCustomer.name }} ({{ trans.form_label_hidden }})</option>
+                                <option value="{{ currentCustomer.id }}" selected>{{ currentCustomer.name }} ({{ trans.status_hidden|lower }})</option>
                             {% endif %}
                             {% for customer in customers %}
                                 <option value="{{ customer.id }}" {% if project.customerId == customer.id %}selected{% endif %}>{{ customer.name }}</option>

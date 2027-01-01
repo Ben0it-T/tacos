@@ -510,11 +510,11 @@ final class ProjectRepository
      *  - customer with team    + project with team    => visible if user is member of at least one customer team AND at least one project team
      *
      * @param int $userId
-     * @return array<int, array<string, mixed>> Project rows (id, name, color, number, comment, visible, customerName, customerColor)
+     * @return array<int, array<string, mixed>> Project rows (id, name, color, number, comment, visible, customerName, customerColor, customerVisible)
      */
     public function findAllProjectsWithCustomerByUserId(int $userId): array {
         $sql  = 'SELECT DISTINCT p.`id`, p.`name`, p.`color`, p.`number`, p.`comment`, p.`visible`, ';
-        $sql .= 'c.`name` as customerName , c.`color` as customerColor ';
+        $sql .= 'c.`name` as customerName , c.`color` as customerColor, c.`visible` as customerVisible ';
         $sql .= 'FROM `tacos_projects` p ';
         // customer teams + whether current user is member of one of them
         $sql .= 'LEFT JOIN `tacos_customers` c ON c.`id` = p.`customer_id` ';
@@ -548,11 +548,11 @@ final class ProjectRepository
      *  - customer with team    + project with team    => visible if user is member of at least one customer team AND at least one project team
      *
      * @param int $teamId
-     * @return array<int, array<string, mixed>> Project rows (id, name, color, number, comment, visible, customerName, customerColor)
+     * @return array<int, array<string, mixed>> Project rows (id, name, color, number, comment, visible, customerName, customerColor, customerVisible)
      */
     public function findAllProjectsWithCustomerByTeamId(int $teamId): array {
         $sql  = 'SELECT DISTINCT p.`id`, p.`name`, p.`color`, p.`number`, p.`comment`, p.`visible`, ';
-        $sql .= 'c.`name` as customerName , c.`color` as customerColor ';
+        $sql .= 'c.`name` as customerName , c.`color` as customerColor, c.`visible` as customerVisible ';
         $sql .= 'FROM `tacos_projects` p ';
         // customer teams
         $sql .= 'LEFT JOIN `tacos_customers` c ON c.`id` = p.`customer_id` ';
