@@ -34,7 +34,7 @@
                                     {{ trans.card_none }}
                                 {% else %}
                                     {% for member in teamleaders %}
-                                        <span class="{% if member.enabled == 0 %}text-secondary fst-italic{% endif %}">{{ member.name }}</span>{% if not loop.last %},{% endif %}
+                                        <span class="{% if member.enabled == 0 %}text-secondary fst-italic{% endif %}">{{ member.name }}{% if member.enabled == 0 %} ({{ trans.status_inactive|lower }}){% endif %}</span>{% if not loop.last %},{% endif %}
                                     {% endfor %}
                                 {% endif %}
                             </td>
@@ -48,7 +48,7 @@
                                 {% else %}
                                     <ul class="list-unstyled mb-0">
                                     {% for member in teamMembers %}
-                                        <li>{% if member.teamlead == 1 %}<i class="bi bi-award text-primary"></i>{% else %}<i class="bi bi-person"></i>{% endif %}<span class="ms-1 {% if member.enabled == 0 %}text-secondary fst-italic{% endif %}">{{ member.name }}</span></li>
+                                        <li>{% if member.teamlead == 1 %}<i class="bi bi-award text-primary"></i>{% else %}<i class="bi bi-person"></i>{% endif %}<span class="ms-1 {% if member.enabled == 0 %}text-secondary fst-italic{% endif %}">{{ member.name }}{% if member.enabled == 0 %} ({{ trans.status_inactive|lower }}){% endif %}</span></li>
                                     {% endfor %}
                                     </ul>
                                 {% endif %}

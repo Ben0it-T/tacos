@@ -36,7 +36,7 @@
                                     {{ trans.card_none }}
                                 {% else %}
                                     {% for member in teamleaders %}
-                                        <span class="{% if member.enabled == 0 %}text-secondary fst-italic{% endif %}">{{ member.name }}</span>{% if not loop.last %},{% endif %}
+                                        <span class="{% if member.enabled == 0 %}text-secondary fst-italic{% endif %}">{{ member.name }}{% if member.enabled == 0 %} ({{ trans.status_inactive|lower }}){% endif %}</span>{% if not loop.last %},{% endif %}
                                     {% endfor %}
                                 {% endif %}
                             </td>
