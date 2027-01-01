@@ -175,14 +175,13 @@ final class CustomersController
         $colors = $this->helper->parseColorChoices((string)($this->options['colorChoices'] ?? ''));
 
         $selectedTeams = $this->teamService->findAllTeamsByCustomerId($customer->getId());
-        $selectedTeamsIds = array_map(static fn($t) => $t->getId(), $selectedTeams);
 
         return $this->twig->render($response, 'customer-edit.html.twig', [
             'customer'         => $customer,
             'colors'           => $colors,
             'teams'            => $this->helper->mapIdNameList($teams),
-            'selectedTeams'    => $selectedTeams,
-            'selectedTeamsIds' => $selectedTeamsIds,
+            'selectedTeams'    => $this->helper->mapIdNameList($selectedTeams),
+            'selectedTeamsIds' => $this->helper->extractIds($selectedTeams),
             'flashMsgSuccess'  => $this->flash->getFirst('success'),
             'flashMsgError'    => $this->flash->getFirst('error'),
         ]);

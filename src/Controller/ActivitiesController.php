@@ -192,15 +192,14 @@ final class ActivitiesController
             : $this->projectService->findProject($activity->getProjectId());
 
         $selectedTeams = $this->teamService->findAllTeamsByActivityId($activity->getId());
-        $selectedTeamsIds = array_map(static fn($t) => $t->getId(), $selectedTeams);
 
         return $this->twig->render($response, 'activity-edit.html.twig', [
             'activity'         => $activity,
             'colors'           => $colors,
             'selectedProject'  => $selectedProject,
             'teams'            => $this->helper->mapIdNameList($teams),
-            'selectedTeams'    => $selectedTeams,
-            'selectedTeamsIds' => $selectedTeamsIds,
+            'selectedTeams'    => $this->helper->mapIdNameList($selectedTeams),
+            'selectedTeamsIds' => $this->helper->extractIds($selectedTeams),
             'flashMsgSuccess'  => $this->flash->getFirst('success'),
             'flashMsgError'    => $this->flash->getFirst('error'),
         ]);
