@@ -48,10 +48,10 @@
                                 </div>
                             </td>
                             <td>{{ project.number }}</td>
-                            <td>
+                            <td {% if project.customerVisible == 0 %}class="text-secondary fst-italic"{% endif %}>
                                 <div class="d-inline-flex align-items-center text-nowrap">
                                     <span class="badge p-1 border border-light rounded-circle" style="background-color: {{ project.customerColor }};"><span class="visually-hidden">color</span></span>
-                                    <span class="ms-1">{{ project.customerName }}</span>
+                                    <span class="ms-1">{{ project.customerName }}{% if project.customerVisible == 0 %} ({{ trans.status_hidden|lower }}){% endif %}</span>
                                 </div>
                             </td>
                             <td>{{ project.comment|nl2br }}</td>

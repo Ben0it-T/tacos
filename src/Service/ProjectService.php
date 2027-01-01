@@ -142,7 +142,7 @@ final class ProjectService
     /**
      * Find All Projects with Teams count and Customer
      *
-     * @return array<int, array<string, mixed>> Project rows (id, name, color, number, comment, visible, customerName, customerColor, teamsCount)
+     * @return array<int, array<string, mixed>> Project rows (id, name, color, number, comment, visible, customerName, customerColor, customerVisible, teamsCount)
      */
     public function findAllProjectsWithTeamsCountAndCustomer(): array {
         return $this->projectRepository->findAllProjectsWithTeamsCountAndCustomer();
@@ -152,7 +152,7 @@ final class ProjectService
      * Find Projects with Teams count and Customer by Teamleader id
      *
      * @param int $teamleaderId
-     * @return array<int, array<string, mixed>> Project rows (id, name, color, number, comment, visible, customerName, customerColor, teamsCount)
+     * @return array<int, array<string, mixed>> Project rows (id, name, color, number, comment, visible, customerName, customerColor, customerVisible, teamsCount)
      */
     public function findAllProjectsWithTeamsCountAndCustomerByTeamleaderId(int $teamleaderId): array {
         return $this->projectRepository->findAllProjectsWithTeamsCountAndCustomerByTeamleaderId($teamleaderId);

@@ -439,11 +439,11 @@ final class ProjectRepository
     /**
      * Find All Projects with Teams count and Customer
      *
-     * @return array<int, array<string, mixed>> Project rows (id, name, color, number, comment, visible, customerName, customerColor, teamsCount)
+     * @return array<int, array<string, mixed>> Project rows (id, name, color, number, comment, visible, customerName, customerColor, customerVisible, teamsCount)
      */
     public function findAllProjectsWithTeamsCountAndCustomer(): array {
         $sql  = 'SELECT p.`id`, p.`name`, p.`color`, p.`number`, p.`comment`, p.`visible`, ';
-        $sql .= 'c.`name` as customerName , c.`color` as customerColor, ';
+        $sql .= 'c.`name` as customerName , c.`color` as customerColor, c.`visible` as customerVisible, ';
         $sql .= 'COUNT(DISTINCT pt.`team_id`) AS teamsCount ';
         $sql .= 'FROM `tacos_projects` p ';
         $sql .= 'LEFT JOIN `tacos_customers` c ON c.`id` = p.`customer_id` ';
@@ -468,11 +468,11 @@ final class ProjectRepository
      *  - customer with team    + project with team    => visible if user is member of at least one customer team AND at least one project team
      *
      * @param int $teamleaderId
-     * @return array<int, array<string, mixed>> Project rows (id, name, color, number, comment, visible, customerName, customerColor, teamsCount)
+     * @return array<int, array<string, mixed>> Project rows (id, name, color, number, comment, visible, customerName, customerColor, customerVisible, teamsCount)
      */
     public function findAllProjectsWithTeamsCountAndCustomerByTeamleaderId(int $teamleaderId): array {
         $sql  = 'SELECT p.`id`, p.`name`, p.`color`, p.`number`, p.`comment`, p.`visible`, ';
-        $sql .= 'c.`name` as customerName , c.`color` as customerColor, ';
+        $sql .= 'c.`name` as customerName , c.`color` as customerColor, c.`visible` as customerVisible, ';
         $sql .= 'COUNT(DISTINCT pt2.`team_id`) AS teamsCount ';
         $sql .= 'FROM `tacos_projects` p ';
         // customer teams + whether current user is teamlead of one of them
