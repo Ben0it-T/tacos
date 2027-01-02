@@ -67,7 +67,7 @@ final class ActivityService
 
     /**
      * Find One Activity by id user id is teamleader
-     * Note : requires teamlead on at least one team
+     * Note : requires teamlead on at least one team, global activities excluded
      *
      * @param int $activityId
      * @param int $teamleaderId

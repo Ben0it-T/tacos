@@ -68,7 +68,7 @@
                                     <a class="icon-link icon-link-hover mx-2" href="{{ activity.viewLink }}">
                                         <i class="bi bi-eye"></i>
                                     </a>
-                                    {% if userRole == 3 or (userRole == 2 and activity.teamsCount > 0) %}
+                                    {% if userRole == 3 or (userRole == 2 and activity.projectName is not empty and activity.teamsCount > 0) %}
                                     <a class="icon-link icon-link-hover mx-2" href="{{ activity.editLink }}">
                                         <i class="bi bi-pencil"></i>
                                     </a>

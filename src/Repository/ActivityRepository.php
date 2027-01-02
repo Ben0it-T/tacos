@@ -114,8 +114,8 @@ final class ActivityRepository
      * Note : requires teamlead on at least one team
      *
      * Visibility rules:
-     *  - global activity  => visible only if user is teamlead of at least one activity team
-     *  - project activity => same rule AND user can access the project
+     *  - global activity  => never (managed by admins only)
+     *  - project activity => user is teamlead of at least one activity team AND can access the project
      *
      * @param int $activityId
      * @param int $teamleaderId
@@ -126,7 +126,7 @@ final class ActivityRepository
         $sql .= 'FROM `tacos_activities` a ';
         $sql .= 'JOIN `tacos_activities_teams` at ON at.`activity_id` = a.`id` ';
         $sql .= 'JOIN `tacos_users_teams` ut ON ut.`team_id` = at.`team_id` AND ut.`user_id` = :teamleaderId AND ut.`teamlead` = 1 ';
-        $sql .= 'WHERE a.`id` = :activityId ';
+        $sql .= 'WHERE a.`id` = :activityId AND a.`project_id` IS NOT NULL ';
         $sql .= $this->projectScopeSql(true);
         $sql .= 'LIMIT 1';
 
