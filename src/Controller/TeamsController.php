@@ -191,6 +191,7 @@ final class TeamsController
         return $this->twig->render($response, 'team-edit.html.twig', [
             'team'                  => $team,
             'colors'                => $colors,
+            'canEditMembers'        => $this->helper->isAdmin($currentUser),
             'users'                 => $this->helper->mapIdNameList($users),
             'teamMembers'           => $teamMembers,
             'teamMembersIds'        => $teamMembersIds,
@@ -227,15 +228,18 @@ final class TeamsController
         }
 
         $data = (array) $request->getParsedBody();
+        $canEditMembers = $this->helper->isAdmin($currentUser); // Team leaders only change the name and the color
         $allowedMembersIds = array_merge(
             $this->helper->extractIds($this->userService->findAllUsers(1)),
             array_column($this->userService->findAllUsersByTeamId($team->getId()), 'id') // Current members stay allowed, even disabled
         );
 
-        $errors = $this->teamService->updateTeam($team, $data, $allowedMembersIds, $this->getAllowedTeamleadersIds());
+        $errors = $this->teamService->updateTeam($team, $data, $allowedMembersIds, $this->getAllowedTeamleadersIds(), $canEditMembers);
         if ($errors === '') {
             $this->flash->add('success', $this->translations['form_success_update']);
-            $this->warnTeamWithoutActiveTeamleader($data);
+            if ($canEditMembers) {
+                $this->warnTeamWithoutActiveTeamleader($data);
+            }
             return $this->helper->redirect($request, $response, 'teams');
         }
 

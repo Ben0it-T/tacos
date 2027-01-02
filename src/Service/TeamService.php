@@ -230,13 +230,14 @@ final class TeamService
      * @param array<string, mixed> $data Parsed form data
      * @param array<int, int> $allowedMembersIds User ids allowed as members
      * @param array<int, int> $allowedTeamleadersIds User ids allowed to lead a team
+     * @param bool $canEditMembers False: submitted members are ignored, current ones are kept
      * @return string $errorMsg
      */
-    public function updateTeam(Team $team, array $data, array $allowedMembersIds, array $allowedTeamleadersIds): string {
+    public function updateTeam(Team $team, array $data, array $allowedMembersIds, array $allowedTeamleadersIds, bool $canEditMembers): string {
         $errorMsg = "";
         $name = $this->validationHelper->sanitizeName($this->validationHelper->getString($data, 'team_edit_form_name'));
         $color = $this->validationHelper->sanitizeColor($this->validationHelper->getString($data, 'team_edit_form_color', '#ffffff'));
-        $members = (array) ($data['team_edit_form']['members'] ?? []);
+        $members = $canEditMembers ? (array) ($data['team_edit_form']['members'] ?? []) : [];
 
         foreach ($members as $key => $member) {
             // Forged entry (not an array): ignore it
@@ -285,6 +286,10 @@ final class TeamService
                 'name' => $team->getName(),
             ]
         );
+
+        if (!$canEditMembers) {
+            return '';
+        }
 
         if (!$this->teamRepository->updateMembers($team->getId(), $members)) {
             return $this->translations['error_occurred'];

@@ -41,6 +41,22 @@
                                 {% endif %}
                             </td>
                         </tr>
+                        {% if canEditMembers == false %}
+                        <tr>
+                            <th scope="row">{{ trans.form_label_members }}</th>
+                            <td>
+                                {% if teamMembers is empty %}
+                                    {{ trans.card_none }}
+                                {% else %}
+                                    <ul class="list-unstyled mb-0">
+                                    {% for member in teamMembers %}
+                                        <li>{% if member.teamlead == 1 %}<i class="bi bi-award text-primary"></i>{% else %}<i class="bi bi-person"></i>{% endif %}<span class="ms-1 {% if member.enabled == 0 %}text-secondary fst-italic{% endif %}">{{ member.name }}{% if member.enabled == 0 %} ({{ trans.status_inactive|lower }}){% endif %}</span></li>
+                                    {% endfor %}
+                                    </ul>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endif %}
                     </tbody>
                 </table>
             </div>
@@ -75,6 +91,7 @@
                     </div>
                 </div>
 
+                {% if canEditMembers == true %}
                 <div class="row mb-3">
                     <label for="team_edit_form_users" class="col-form-label col-sm-3">{{ trans.form_label_add_user }}</label>
                     <div class="col-sm-9">
@@ -110,6 +127,7 @@
                     </div>
                     {% endfor %}
                 </div>
+                {% endif %}
             </div>
 
             <div class="card-footer">
