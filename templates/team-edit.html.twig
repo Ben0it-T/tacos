@@ -50,7 +50,14 @@
                                 {% else %}
                                     <ul class="list-unstyled mb-0">
                                     {% for member in teamMembers %}
-                                        <li>{% if member.teamlead == 1 %}<i class="bi bi-award text-primary"></i>{% else %}<i class="bi bi-person"></i>{% endif %}<span class="ms-1 {% if member.enabled == 0 %}text-secondary fst-italic{% endif %}">{{ member.name }}{% if member.enabled == 0 %} ({{ trans.status_inactive|lower }}){% endif %}</span></li>
+                                        <li>
+                                            <i class="bi {% if member.teamlead == 1 %}bi-person-fill text-primary{% else %}bi-person{% endif %}"></i>
+                                            {% if member.enabled == 0 %}
+                                                <span class="text-secondary fst-italic">{{ member.name }} ({% if member.teamlead == 1 %}{{ trans.role_teamlead|lower }}, {% endif %}{{ trans.status_inactive|lower }})</span>
+                                            {% else %}
+                                                <span>{{ member.name }}</span>{% if member.teamlead == 1 %} <span class="text-secondary">({{ trans.role_teamlead|lower }})</span>{% endif %}
+                                            {% endif %}
+                                        </li>
                                     {% endfor %}
                                     </ul>
                                 {% endif %}
